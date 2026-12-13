@@ -1,6 +1,6 @@
 {
   "name": "aegis-connectors",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Governed Google Workspace workflows.",
   "author": {
     "name": "Aegis Agentics"

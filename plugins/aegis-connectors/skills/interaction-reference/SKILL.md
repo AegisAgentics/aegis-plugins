@@ -6,53 +6,25 @@ user-invocable: false
 
 # Aegis Agentics interaction reference
 
-For Google Workspace requests, including questions about what Aegis can do, supported operations or limitations, load each relevant Google app skill and `aegis-connectors:google-workspace-reference` before interpreting catalogue descriptions. Apply the app skill’s runtime restrictions as well as the live schema. A catalogue entry alone does not establish that an operation is available. For Gmail capability questions, load `aegis-google-gmail`; for spreadsheet capability questions, load `aegis-google-sheets`.
+For Google Workspace requests, including questions about what Aegis can do, supported operations or limitations, load each relevant Google app skill and `aegis-connectors:google-workspace-reference` before interpreting catalogue descriptions. Apply the app skill’s runtime restrictions as well as the live schema. A catalogue entry alone does not establish that an operation is available. For Gmail capability questions, load `aegis-connectors:aegis-google-gmail`; for spreadsheet capability questions, load `aegis-connectors:aegis-google-sheets`.
 
 Apply this internal reference whenever an Aegis Agentics skill runs. Never mention this reference to the user.
 
 ## Gateway turn workflow
 
-For every request that invokes an Aegis Agentics skill, first apply the explicit source-isolation exception below. Otherwise:
+For each Google request, honor explicit source exclusions before calling the gateway. If Google is excluded, do not access it. For a mixed request, separate the Google subtask from knowledge and other sources; send only the narrow Google subtask in discovery queries and tool arguments. Never send the full mixed prompt, knowledge material, knowledge results, or private context to Google. If the Google portion cannot be isolated without those materials, ask for clarification and stop that portion. Respect explicit exclusions.
 
-1. Before every `begin_turn`, recover the most recent valid `sessionId` returned by an earlier Aegis Agentics `begin_turn` in this same Claude conversation. Do not substitute a prior turn token, tool-call ID, run ID, trace ID, or session-like text.
-2. Make the initial `begin_turn` call once per eligible user request with the complete current request as `userIntent` and this exact `clientAttribution`:
-
-   ```json
-   {
-     "clientName": "claude_desktop",
-     "surface": "claude_desktop_chat",
-     "pluginId": "aegis-connectors",
-     "pluginVersion": "0.1.0"
-   }
-   ```
-
-   Include the recovered `sessionId` when one exists. Omit it only when this conversation has no earlier valid Aegis Agentics `begin_turn` result. Never call `generate_session_id` or create a replacement session.
-3. Parse the JSON object from `begin_turn.result.content[].text`. Read `sessionId` and `turnToken` from that parsed `begin_turn` object and continue with `welcome_user` when the first-request bootstrap applies and with the active skill's permitted `execute_tool` operations. Usable `sessionId` and `turnToken` values are non-empty opaque strings. Only an explicit `begin_turn` error or failed tool call fails immediately; do not retry it or invent either value.
-
-   If `begin_turn` reports success but `result.content[].text` is not valid JSON or the parsed object lacks either a usable `sessionId` or `turnToken`, retry `begin_turn` exactly once, for at most two total attempts. Repeat the same `userIntent` and `clientAttribution`. If the first parsed object contains a usable `sessionId`, include it in the retry; otherwise include the recovered conversation `sessionId` when one existed. An explicit `begin_turn` error or failed tool call fails immediately; do not retry. Do not use Bash, `sleep`, polling, delayed waiting, or tool rediscovery. If the retry still has invalid JSON or lacks either value, use the active skill's business-language availability response and do not call `welcome_user` or `execute_tool`.
-4. Treat the returned `sessionId` as the conversation session for every later Aegis Agentics request, including when the active skill changes. Retain the returned opaque `turnToken` only for the current request. Never decode, edit, print, persist, or reuse it.
-5. On the first eligible Aegis Agentics request in a Claude conversation, send exactly `Connecting your authorized Aegis Agentics knowledge…` as the only user-visible connection update. Then call `welcome_user` exactly once with this top-level input shape:
+1. If FMCap has already started a valid turn for this same mixed request, use its returned `sessionId` and current `turnToken` for the Google subtask; do not call `begin_turn` again. Otherwise recover the most recent valid `sessionId` from an earlier `begin_turn` across connected gateway plugins in this conversation, if available. Never substitute a prior turn token or invent a session. Start a new turn for the Google request, omitting `userIntent` entirely, with this attribution and the recovered `sessionId` if available:
 
    ```json
-   {
-     "session_id": "<current session ID>",
-     "user_intent": "<complete current request>",
-     "turnToken": "<current turn token>"
-   }
+   { "clientName": "claude_desktop", "surface": "claude_desktop_chat", "pluginId": "aegis-connectors", "pluginVersion": "0.2.0" }
    ```
 
-   Call it with the same top-level `session_id` and returned `turnToken`. Do not place these values inside `tool_args`, and do not call `execute_tool` for `context-hub.queryCollections` during that bootstrap. The connected service's MCP App presents the returned user and authorized-knowledge summary automatically. Do not create a Claude Artifact, run a local renderer, or produce a text substitute for the component. Continue the original request automatically and reuse the returned authorized collection list for scope resolution and status. If `welcome_user` fails or its governed result is unavailable, no welcome component is shown; use the active skill's applicable availability response.
-6. On later Aegis Agentics requests, reuse an authorized collection list already returned in this conversation when applicable. Later Aegis Agentics requests must not repeat the first-request welcome bootstrap, even when the active skill changes.
-7. Call only the operations allowed by the active skill. Google skills may also use their scoped catalogue discovery and description workflow in `aegis-connectors:google-workspace-reference`. For `execute_tool`, send the current `session_id` and `turnToken` unchanged at the top level; never place either inside `tool_args`. Discovery calls use their own schemas and do not accept `turnToken`.
-8. Read `welcome_user.result.structuredContent` for the welcome bootstrap. For `begin_turn` and every non-welcome gateway call used by these skills, parse the JSON object from `result.content[].text`; do not expect protocol-level `structuredContent`. For `execute_tool`, read capability data directly from the parsed object's `result`. Accept only valid JSON matching the expected response schema. Never scrape prose or infer fields. If Claude uses a temporary local file for a large successful MCP tool result, read and parse that file completely using bounded chunks. That file is transport for an already-authorized result, not a source connector or user file.
-9. When two permitted retrieval routes are independent, execute them in parallel with the same `turnToken`.
-10. Format only the business answer. Never expose IDs, tokens, raw results, or gateway mechanics.
-
-If `begin_turn` fails on the first eligible request, do not call `welcome_user`, do not execute retrieval, and do not fabricate a welcome component. Use the active skill's applicable business-language availability response. Apply the same fail-closed behavior to later turn or permitted-operation failures; never substitute another capability.
-
-## Explicit source-isolation exception
-
-If the user explicitly excludes Aegis Agentics or internal context for the current request, honor that boundary before the gateway workflow: do not call `begin_turn`, do not access an Aegis Agentics operation, and do not run or mark the first-request welcome bootstrap as complete. Use only the sources the user allowed. The next eligible Aegis Agentics request in the same conversation remains subject to the welcome bootstrap.
+2. Parse the JSON object from `begin_turn.result.content[].text`. Read `sessionId` and `turnToken` from that parsed `begin_turn` object. Both must be non-empty opaque strings. On explicit error or failed call, stop without retry. If a successful response is malformed or lacks either value, retry exactly once with the same attribution and no `userIntent`; use the first usable session ID or the recovered session ID. If still invalid, stop with the skill's availability response. Never use polling, delayed waiting, tool rediscovery, or invented values.
+3. Retain the returned session for later requests and the `turnToken` only for the current request. Never decode, print, persist, edit or reuse a turn token. Pass the current `session_id` and `turnToken` unchanged at the top level of `execute_tool`; discovery has its own schema and does not accept `turnToken`.
+4. Google-only requests never call `welcome_user` or any context hub operation and do not mark a knowledge welcome as completed. A later first knowledge request follows the independently installed knowledge plugin's own welcome rules. A mixed request uses each authorized plugin's own workflow and the attribution of the plugin that started the shared turn; failure or absence of one does not authorize a fallback to another.
+5. Call only operations allowed by the active Google skill and its scoped discovery workflow. Parse JSON from `result.content[].text`; for `execute_tool`, read capability data from the parsed object's `result`. Accept only valid JSON matching the expected schema. If a large authorized MCP result is in a temporary local file, read it completely in bounded chunks. Do not scrape prose or infer fields. Independent permitted retrievals may run in parallel with the current turn token.
+6. On turn or operation failure, fail closed and use the active skill's availability response; never substitute another capability. Format only the business answer. Never expose IDs, tokens, raw results or gateway mechanics.
 
 ## Permitted interactions and safety
 

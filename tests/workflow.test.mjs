@@ -17,7 +17,7 @@ test('plugin PR checks stay bounded, pinned, and credential-free', () => {
   assert.equal([...workflow.matchAll(/\buses:/g)].length, 2);
   assert.match(workflow, /NODE_OPTIONS: --max-old-space-size=2048/);
   assert.match(workflow, /node --test --test-concurrency=1 --test-timeout=120000/);
-  for (const name of ['plugin', 'welcome', 'google-workspace', 'google-contracts', 'workflow']) {
+  for (const name of ['plugin', 'content', 'welcome', 'google-workspace', 'google-contracts', 'workflow']) {
     assert.ok(workflow.includes(`tests/${name}.test.mjs`), `${name} contract must run`);
   }
   assert.match(workflow, /run: node verify\.mjs/);

@@ -51,8 +51,13 @@ const makeFixture = (t, mutate = () => {}) => {
       version: '0.4.0',
       source: './plugins/aegis-connectors',
       category: 'productivity',
-    }],
+    }, { name: 'aegis-agentics', version: '0.5.0', source: './plugins/aegis-agentics' }],
   }));
+  write(root, 'plugins/aegis-agentics/.claude-plugin/plugin.json', JSON.stringify({ name: 'aegis-agentics', version: '0.5.0', skills: './skills/' }));
+  for (const name of ['aegis-knowledge-search', 'aegis-status', 'interaction-reference']) {
+    const visibility = name === 'interaction-reference' ? 'user-invocable: false\n' : '';
+    write(root, `plugins/aegis-agentics/skills/${name}/SKILL.md`, `---\nname: ${name}\ndescription: Test.\n${visibility}---\n`);
+  }
   write(root, 'plugins/aegis-connectors/.claude-plugin/plugin.json', JSON.stringify({
     name: 'aegis-connectors',
     version: '0.4.0',
@@ -97,7 +102,7 @@ test('package and plugin identities are stable', () => {
   const plugin = readJson(resolve(repositoryRoot, 'plugins/aegis-connectors/.claude-plugin/plugin.json'));
   const marketplace = readJson(resolve(repositoryRoot, '.claude-plugin/marketplace.json'));
   assert.equal(pkg.name, 'aegis-connectors-claude-plugin');
-  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.version, '0.2.0');
   assert.equal(pkg.engines.node, '>=22');
   assert.equal(plugin.name, 'aegis-connectors');
   assert.equal('displayName' in plugin, false);
@@ -109,7 +114,7 @@ test('package and plugin identities are stable', () => {
 test('marketplace root uses only Claude-supported metadata keys', () => {
   const marketplace = readJson(resolve(repositoryRoot, '.claude-plugin/marketplace.json'));
   assert.deepEqual(Object.keys(marketplace).sort(), ['metadata', 'name', 'owner', 'plugins']);
-  assert.equal(marketplace.metadata.description, 'Aegis Connectors local plugins for governed workflows.');
+  assert.equal(marketplace.metadata.description, 'Aegis local plugins for governed workflows.');
 });
 
 test('frontmatter parser returns scalar metadata and body', () => {
@@ -281,8 +286,23 @@ test('package prose states boundaries without secrets, endpoints, raw links, or 
   const prose = prosePaths.map((path) => readFileSync(resolve(repositoryRoot, path), 'utf8')).join('\n');
   assert.doesNotMatch(prose, /\b(?:FMCAP|investor|portfolio|Carta|PitchBook)\b/i);
   assert.doesNotMatch(prose, /\b(?:TODO|FIXME|TBD|XXX)\b/);
-  assert.doesNotMatch(prose, /https?:\/\//i);
+  assert.doesNotMatch(prose, /https?:\/\/(?!github\.com\/AegisAgentics\/aegis-plugins)/i);
   assert.doesNotMatch(prose, /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/i);
   assert.doesNotMatch(prose, /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|xox[baprs]-[A-Za-z0-9-]{20,})\b/);
   assert.match(prose, /contains no MCP server, endpoint settings, credentials, or hooks/i);
+});
+
+
+test('generic package is independently registered and validated', (t) => {
+  const root = makeFixture(t);
+  const manifest = resolve(root, 'plugins/aegis-agentics/.claude-plugin/plugin.json');
+  const generic = JSON.parse(readFileSync(manifest, 'utf8'));
+  generic.version = '9.0.0';
+  writeFileSync(manifest, JSON.stringify(generic));
+  assert.ok(validateRepository(root).some((error) => error.includes('generic plugin identity')));
+});
+
+test('generic package rejects packaged connector configuration', (t) => {
+  const root = makeFixture(t, (fixture) => write(fixture, 'plugins/aegis-agentics/.mcp.json', '{}'));
+  assert.ok(validateRepository(root).some((error) => error.includes('.mcp.json')));
 });

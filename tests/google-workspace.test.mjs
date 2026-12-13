@@ -54,7 +54,7 @@ test('documented gateway examples use the installed descriptor keys', () => {
 test('connector attribution and hidden references resolve to this plugin', () => {
  const interaction = read('interaction-reference');
  assert.match(interaction, /"pluginId": "aegis-connectors"/);
- assert.match(interaction, /"pluginVersion": "0\.1\.0"/);
+ assert.match(interaction, /"pluginVersion": "0\.2\.0"/);
  for (const product of Object.keys(actions)) {
   const text = read(`aegis-google-${product}`);
   assert.match(text, /`aegis-connectors:interaction-reference`/);
