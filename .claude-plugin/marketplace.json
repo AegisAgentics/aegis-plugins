@@ -4,14 +4,21 @@
     "name": "Aegis Agentics"
   },
   "metadata": {
-    "description": "Aegis Connectors local plugins for governed workflows."
+    "description": "Aegis local plugins for governed workflows."
   },
   "plugins": [
     {
       "name": "aegis-connectors",
       "description": "Governed Google Workspace workflows.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./plugins/aegis-connectors",
+      "category": "productivity"
+    },
+    {
+      "name": "aegis-agentics",
+      "description": "Governed organizational knowledge and collection status.",
+      "version": "0.5.0",
+      "source": "./plugins/aegis-agentics",
       "category": "productivity"
     }
   ]

@@ -24,7 +24,7 @@ const ENDPOINT_FIELDS = /(?:^|[\n{,])\s*(?:["'](?:mcpServers|serverUrl|command|a
 const EXTERNAL_RESEARCH_ACTION = /\b(?:use|call|run|perform|conduct|search|browse|look up)\b[^\n]{0,60}\b(?:public[- ]?web|web|internet|online|WebSearch|browser_search|search_web)\b/i;
 const EXTERNAL_RESEARCH_NEGATION = /\b(?:do not|don't|never|no|without|must not|cannot|can't)\b[^\n]{0,80}\b(?:public[- ]?web|web|internet|online|WebSearch|browser_search|search_web)\b/i;
 const ALLOWED_VIEWER_ORIGIN = 'https://app.aegisagentics.com';
-const ALLOWED_VIEWER_ORIGIN_FILE = `${PLUGIN_ROOT}/skills/aegis-knowledge-search/SKILL.md`;
+const ALLOWED_VIEWER_ORIGIN_FILE = 'plugins/aegis-agentics/skills/aegis-knowledge-search/SKILL.md';
 
 const toPosix = (path) => path.split(sep).join('/');
 const add = (errors, condition, message) => {
@@ -121,6 +121,7 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     'package.json',
     '.claude-plugin/marketplace.json',
     `${PLUGIN_ROOT}/.claude-plugin/plugin.json`,
+    'plugins/aegis-agentics/.claude-plugin/plugin.json',
   ]) {
     add(errors, files.includes(required), `${required}: missing required file`);
   }
@@ -144,7 +145,20 @@ export function validateRepository(root = REPOSITORY_ROOT) {
   add(errors, !('displayName' in plugin), 'plugin.json: displayName is not supported by the Claude manifest schema');
   add(errors, plugin.skills === './skills/', 'plugin.json: skills path must be ./skills/');
   add(errors, plugin.version === pkg.version, 'plugin.json: version differs from package.json');
-  add(errors, marketplace.plugins?.length === 1, 'marketplace.json: expected one local plugin');
+  add(errors, marketplace.plugins?.length === 2, 'marketplace.json: expected two local plugins');
+  const generic = readJson(resolve(absoluteRoot, 'plugins/aegis-agentics/.claude-plugin/plugin.json'));
+  const genericEntry = marketplace.plugins?.find((entry) => entry.name === 'aegis-agentics');
+  add(errors, generic.name === 'aegis-agentics' && generic.version === '0.5.0' && generic.skills === './skills/', 'generic plugin identity invalid');
+  add(errors, genericEntry?.source === './plugins/aegis-agentics' && genericEntry?.version === generic.version, 'generic marketplace entry invalid');
+  const genericPrefix = 'plugins/aegis-agentics/skills/';
+  const genericNames = files.filter((file) => file.startsWith(genericPrefix) && file.endsWith('/SKILL.md')).map((file) => file.slice(genericPrefix.length, -'/SKILL.md'.length)).sort();
+  add(errors, JSON.stringify(genericNames) === JSON.stringify(['aegis-knowledge-search', 'aegis-status', 'interaction-reference']), 'generic skill inventory invalid');
+  for (const name of genericNames) {
+    try {
+      const parsed = parseFrontmatter(readFileSync(resolve(absoluteRoot, genericPrefix, name, 'SKILL.md'), 'utf8'));
+      add(errors, parsed.attributes.name === name && (name === 'interaction-reference' ? parsed.attributes['user-invocable'] === 'false' : !('user-invocable' in parsed.attributes)), `generic skill ${name}: invalid frontmatter`);
+    } catch (error) { errors.push(`generic skill ${name}: ${error.message}`); }
+  }
   add(errors, marketplace.plugins?.[0]?.name === 'aegis-connectors', 'marketplace.json: unexpected plugin name');
   add(errors, marketplace.plugins?.[0]?.source === './plugins/aegis-connectors', 'marketplace.json: unexpected source');
   add(errors, marketplace.plugins?.[0]?.version === pkg.version, 'marketplace.json: version differs from package.json');
@@ -174,8 +188,8 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     }
   }
 
-  for (const file of files.filter((path) => path.startsWith(`${PLUGIN_ROOT}/`))) {
-    if (file.endsWith('/.mcp.json') || file === `${PLUGIN_ROOT}/.mcp.json`) {
+  for (const file of files.filter((path) => path.startsWith(`${PLUGIN_ROOT}/`) || path.startsWith('plugins/aegis-agentics/'))) {
+    if (file.endsWith('/.mcp.json')) {
       errors.push(`${file}: packaged MCP configuration is prohibited`);
       continue;
     }
@@ -197,7 +211,7 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     if (containsProhibitedUrl(file, text) || ENDPOINT_FIELDS.test(text) || prohibitedJsonConfig) {
       errors.push(`${file}: contains prohibited connector configuration`);
     }
-    if (file.startsWith(skillPrefix) && containsExternalResearchInstruction(text)) {
+    if (file.includes('/skills/') && containsExternalResearchInstruction(text)) {
       errors.push(`${file}: contains external research instruction`);
     }
   }

@@ -1,40 +1,40 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
-
-const pluginRoot = resolve(import.meta.dirname, '../plugins/aegis-connectors');
-const interactionPath = resolve(pluginRoot, 'skills/interaction-reference/SKILL.md');
-const statusPath = resolve(pluginRoot, 'skills/aegis-status/SKILL.md');
-
-test('plugin does not package an Artifact-based welcome skill', () => {
-  assert.equal(existsSync(resolve(pluginRoot, 'skills/welcome_user')), false);
+const read = (p) => readFileSync(resolve(import.meta.dirname, '../plugins', p, 'skills/interaction-reference/SKILL.md'), 'utf8');
+test('Google turns omit prompts and never consume knowledge welcome', () => {
+ const s = read('aegis-connectors');
+ assert.match(s, /omitting `userIntent` entirely/);
+ assert.match(s, /Google-only requests never call `welcome_user` or any context hub operation/);
+ assert.match(s, /do not mark a knowledge welcome as completed/);
+ assert.match(read('aegis-agentics'), /first eligible knowledge request still follows this bootstrap/);
+});
+test('mixed requests isolate Google inputs and share only the current turn', () => {
+ const s = read('aegis-connectors');
+ assert.match(s, /only the narrow Google subtask in discovery queries and tool arguments/);
+ assert.match(s, /Never send the full mixed prompt, knowledge material, knowledge results, or private context to Google/);
+ assert.match(s, /current `turnToken` for the Google subtask; do not call `begin_turn` again/);
+ assert.match(s, /If the Google portion cannot be isolated/);
+ assert.match(s, /across connected gateway plugins/);
+});
+test('gateway failures stop without fallback and tokens stay scoped', () => {
+ const s = read('aegis-connectors');
+ assert.match(s, /On explicit error or failed call, stop without retry/);
+ assert.match(s, /retry exactly once/);
+ assert.match(s, /`turnToken` and `turnCorrelationId` only for the current request/);
+ assert.match(s, /fail closed/);
 });
 
-test('shared interaction rules bootstrap the connector-owned MCP App once', () => {
-  const interaction = readFileSync(interactionPath, 'utf8');
-  assert.match(interaction, /call `welcome_user`[^\n]*exactly once/i);
-  assert.match(interaction, /same top-level `session_id` and returned `turnToken`/i);
-  assert.match(interaction, /MCP App[^\n]*automatically/i);
-  assert.match(interaction, /continue (?:the )?original request automatically/i);
-  assert.match(interaction, /do not create[^\n]*Artifact/i);
-  assert.match(interaction, /do not call `execute_tool` for `context-hub\.queryCollections` during that bootstrap/i);
-  assert.match(interaction, /reuse[^\n]*authorized collection list/i);
-  assert.match(interaction, /later Aegis Agentics requests[^\n]*must not repeat[^\n]*bootstrap/i);
-});
 
-test('successful begin_turn JSON content drives the welcome bootstrap', () => {
-  const interaction = readFileSync(interactionPath, 'utf8');
-  assert.match(interaction, /parse the JSON object from `begin_turn\.result\.content\[\]\.text`/i);
-  assert.match(interaction, /read `sessionId` and `turnToken` from that parsed `begin_turn` object/i);
-  assert.match(interaction, /continue[^\n]*`welcome_user`/i);
-  assert.doesNotMatch(interaction, /Tool completed successfully\./i);
+test('bidirectional FMCap handoff preserves trusted turn fields', () => {
+ const s = read('aegis-connectors');
+ // FMCap starts the request: the Google route accepts its current session and token.
+ assert.match(s, /FMCap has already started a valid turn[\s\S]*?returned `sessionId` and current `turnToken`[\s\S]*?returned `turnCorrelationId` unchanged/);
+ // Google starts the request: the receiving FMCap route gets every field it needs.
+ assert.match(s, /Read `sessionId`, `turnToken`, and `turnCorrelationId` from that parsed `begin_turn` object/);
+ assert.match(s, /pass the actual returned `sessionId`, `turnToken`, and `turnCorrelationId` unchanged/);
+ assert.match(s, /do not invent it or hand off an incomplete turn/);
+ assert.match(s, /FMCap must start its own turn under its own attribution/);
+ assert.match(s, /Never mix a token with another session/);
 });
-
-test('a begin_turn failure never fabricates a welcome component', () => {
-  const interaction = readFileSync(interactionPath, 'utf8');
-  assert.match(interaction, /If `begin_turn` fails/i);
-  assert.match(interaction, /do not call `welcome_user`/i);
-  assert.match(interaction, /do not fabricate a welcome component/i);
-});
-
