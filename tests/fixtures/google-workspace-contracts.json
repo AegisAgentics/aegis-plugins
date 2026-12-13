@@ -1,0 +1,2441 @@
+{
+  "provenance": {
+    "tool_iq_commit": "9680c1f1881efa6b9728459c3c8f7cc2460b9de0",
+    "mcp_commit": "bb219ed992b6810a3eac50f935f06837ba7d7769",
+    "method": "Exact selected JSON schema subtrees; hashes are of complete source files. Runtime excerpts are evidence only, not an execution substitute.",
+    "sources": {
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.update_spreadsheet.input.v1.json": "b6bb05fac75fa35a79b548ee49a54d2c30e7ce4c429391902d02af49b9bab9de",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/docs.update_doc.output.v1.json": "4cd4ef37d7d9c9889a4594560ddb2fd893a1d9fcea0a4fa6c1cb1e7aea2e1504",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/drive.copy_file.output.v1.json": "8ed636d6812d09919c175b2ee1db9ca74d6cce36bb611934407d77ab7b3e0af5",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/drive.create_file.output.v1.json": "b4ff1ee525d01070c1bc0ec3d93427453f247747bddc282d1d9bbd1e2fc40cf4",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.create_draft.output.v1.json": "a4257d030401ab62193770bf5748dd81d5e4e736fa01396de0b4f61abf2568f5",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.create_filter.output.v1.json": "c4584cc90c5269fb522827957ec41582bba128e3f0e6bad924c2bdf06de38964",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.create_label.output.v1.json": "b0ed135cfefe1fb0847a6ab11c1a5afd5488c4f29a953aebb14440aeb22128b4",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.forward.output.v1.json": "2f7d5ed3a687a844fb2e8e58ecd3695870c17abe3da41b6dcad74d337a3a02cc",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.mark_message_spam.output.v1.json": "6671dcc1de4e8a001e6f227324636148bc57b554af5c45add1f098070e1c7a02",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.mark_thread_spam.output.v1.json": "71f252d57eb9cef6ad085d21d12b96be41db0e0664e7ae8d98c63f88b56262f5",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.reply.output.v1.json": "45ede66599dda5f5e6f6a0626699f0690df4395171f5eb28c7d367f74267c448",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.send_message.output.v1.json": "0818049ec12982c6ac0757cf81f30600759864c752f0ff4b8680df0a8da8c407",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.unmark_message_spam.output.v1.json": "b5790415cb66ab7d9e3dd9e2fd077179deba76fd0eb7dbc78563f2646a78798c",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/gmail.unmark_thread_spam.output.v1.json": "5266b44f2b743d8ba79158d67591fbf0b16d894e93238b97e55f62fe17655965",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.append_values.output.v1.json": "95e9c6850c07cc4b3f2b2925641a9288e5aa3f9ae3a5bb3cf999dd58116aee9f",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.batch_clear_values.output.v1.json": "f6cb04ea20497c52d5331fd16ec13be87237c1661087e7a64c2d5d7326b47574",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.copy_sheet_to_another_spreadsheet.output.v1.json": "c966430d46197ea090416d6c9e6d00bc2aea4c5fd529c5941f347132ec0b6b6f",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.insert_dimension.output.v1.json": "d798bf6417b33114899ab6c7824562a3bc7149ec5f90f9400590d67101b182ed",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.update_formulas.output.v1.json": "21191a83a9906c6878fa82fe909d1d92f15dcff74d65061f4d6dd9ddb74cbe71",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.update_spreadsheet.output.v1.json": "d099700778616743992e1903b877deecc9bd54fec50ab098506af8ffe52921f1",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/sheets.update_values.output.v1.json": "5e6174d8650414749ee765686e8075e248ee8b5388c68e9658f71f10a1f367c3",
+      "aegis-tool-intelligence/src/aegis_tool_intelligence/catalogs/google_workspace/schemas/slides.update_presentation.output.v1.json": "04daa189e7b1a9890c98b4d6a6ea725059e81567e3acfd986981adb5711d0817",
+      "aegis-mcp-server/google-workspace/src/aegis_mcp_google_workspace/backend.py": "07ec2ab8c49d6da5cd6369f5a715f385ffe39998aa00943f1af3899039b793dc"
+    }
+  },
+  "sheetsRequests": {
+    "items": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "addSheet": {
+              "additionalProperties": false,
+              "properties": {
+                "properties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gridProperties": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "columnCount": {
+                          "maximum": 18278,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "frozenColumnCount": {
+                          "maximum": 18278,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "frozenRowCount": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "rowCount": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object",
+                      "x-aegis-max-grid-cells": 20000000,
+                      "description": "Explicit rowCount \u00d7 columnCount cannot exceed the current Google Sheets 20-million-cell spreadsheet ceiling; columnCount cannot exceed 18,278. Existing tabs and unspecified dimensions can reduce available capacity and remain provider-validated. This check does not guarantee remaining target capacity. Explicit frozen row/column counts cannot exceed their corresponding explicit grid dimension. Unspecified dimensions and other provider constraints remain provider-validated.",
+                      "x-aegis-grid-frozen-bounds": true
+                    },
+                    "index": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "sheetId": {
+                      "maximum": 2147483647,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "title": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string",
+                      "x-aegis-max-utf8-bytes": 400
+                    }
+                  },
+                  "required": [],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "properties"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "addSheet"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "updateSheetProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "fields": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^(?:title|index|gridProperties\\.frozenRowCount|gridProperties\\.frozenColumnCount)(?:,(?:title|index|gridProperties\\.frozenRowCount|gridProperties\\.frozenColumnCount))*(?![\\s\\S])",
+                  "type": "string",
+                  "description": "Comma-separated exact mutable leaf paths matching every supplied mutable value, excluding sheetId. Duplicate, parent, wildcard and grouping masks or omitted masked values are unavailable. Supply an explicit zero to unfreeze headers.",
+                  "allOf": [
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)title(?=,|$).*(?:^|,)title(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)index(?=,|$).*(?:^|,)index(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)gridProperties\\.frozenRowCount(?=,|$).*(?:^|,)gridProperties\\.frozenRowCount(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)gridProperties\\.frozenColumnCount(?=,|$).*(?:^|,)gridProperties\\.frozenColumnCount(?=,|$)"
+                      }
+                    }
+                  ]
+                },
+                "properties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gridProperties": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "frozenColumnCount": {
+                          "maximum": 18278,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "frozenRowCount": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object",
+                      "minProperties": 1
+                    },
+                    "index": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "sheetId": {
+                      "maximum": 2147483647,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "title": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string",
+                      "x-aegis-max-utf8-bytes": 400
+                    }
+                  },
+                  "required": [
+                    "sheetId"
+                  ],
+                  "type": "object",
+                  "minProperties": 2
+                }
+              },
+              "required": [
+                "properties",
+                "fields"
+              ],
+              "type": "object",
+              "description": "Updates title, order or frozen headers only. At least one mutable value is required and fields must match its supplied mutable leaves exactly, excluding sheetId. Omitted values never reset properties; unfreezing requires an explicit frozenRowCount or frozenColumnCount of zero. Existing grid row/column dimensions cannot be resized through this tool.",
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)title(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "properties"
+                    ],
+                    "properties": {
+                      "properties": {
+                        "required": [
+                          "title"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "properties"
+                      ],
+                      "properties": {
+                        "properties": {
+                          "required": [
+                            "title"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)index(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "properties"
+                    ],
+                    "properties": {
+                      "properties": {
+                        "required": [
+                          "index"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "properties"
+                      ],
+                      "properties": {
+                        "properties": {
+                          "required": [
+                            "index"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)gridProperties\\.frozenRowCount(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "properties"
+                    ],
+                    "properties": {
+                      "properties": {
+                        "required": [
+                          "gridProperties"
+                        ],
+                        "properties": {
+                          "gridProperties": {
+                            "required": [
+                              "frozenRowCount"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "properties"
+                      ],
+                      "properties": {
+                        "properties": {
+                          "required": [
+                            "gridProperties"
+                          ],
+                          "properties": {
+                            "gridProperties": {
+                              "required": [
+                                "frozenRowCount"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)gridProperties\\.frozenColumnCount(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "properties"
+                    ],
+                    "properties": {
+                      "properties": {
+                        "required": [
+                          "gridProperties"
+                        ],
+                        "properties": {
+                          "gridProperties": {
+                            "required": [
+                              "frozenColumnCount"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "properties"
+                      ],
+                      "properties": {
+                        "properties": {
+                          "required": [
+                            "gridProperties"
+                          ],
+                          "properties": {
+                            "gridProperties": {
+                              "required": [
+                                "frozenColumnCount"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "updateSheetProperties"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "repeatCell": {
+              "additionalProperties": false,
+              "properties": {
+                "cell": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "userEnteredFormat": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "backgroundColor": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "blue": {
+                              "maximum": 1,
+                              "minimum": 0,
+                              "type": "number",
+                              "format": "aegis-finite-double"
+                            },
+                            "green": {
+                              "maximum": 1,
+                              "minimum": 0,
+                              "type": "number",
+                              "format": "aegis-finite-double"
+                            },
+                            "red": {
+                              "maximum": 1,
+                              "minimum": 0,
+                              "type": "number",
+                              "format": "aegis-finite-double"
+                            }
+                          },
+                          "required": [],
+                          "type": "object"
+                        },
+                        "horizontalAlignment": {
+                          "enum": [
+                            "LEFT",
+                            "CENTER",
+                            "RIGHT"
+                          ],
+                          "type": "string"
+                        },
+                        "numberFormat": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "pattern": {
+                              "maxLength": 32768,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "type": {
+                              "enum": [
+                                "TEXT",
+                                "NUMBER",
+                                "PERCENT",
+                                "CURRENCY",
+                                "DATE",
+                                "TIME",
+                                "DATE_TIME",
+                                "SCIENTIFIC"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        "textFormat": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "bold": {
+                              "type": "boolean"
+                            },
+                            "fontFamily": {
+                              "maxLength": 32768,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "fontSize": {
+                              "maximum": 1000000,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "foregroundColor": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "blue": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number",
+                                  "format": "aegis-finite-double"
+                                },
+                                "green": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number",
+                                  "format": "aegis-finite-double"
+                                },
+                                "red": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number",
+                                  "format": "aegis-finite-double"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            "italic": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [],
+                          "type": "object"
+                        },
+                        "verticalAlignment": {
+                          "enum": [
+                            "TOP",
+                            "MIDDLE",
+                            "BOTTOM"
+                          ],
+                          "type": "string"
+                        },
+                        "wrapStrategy": {
+                          "enum": [
+                            "WRAP",
+                            "CLIP",
+                            "OVERFLOW_CELL"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "userEnteredFormat"
+                  ],
+                  "type": "object"
+                },
+                "fields": {
+                  "type": "string",
+                  "description": "Comma-separated reviewed formatting leaves, exactly matching the supplied nonempty values. Parent/wildcard masks, duplicate paths and implicit resets are unavailable.",
+                  "pattern": "^(?:userEnteredFormat\\.backgroundColor\\.blue|userEnteredFormat\\.backgroundColor\\.green|userEnteredFormat\\.backgroundColor\\.red|userEnteredFormat\\.horizontalAlignment|userEnteredFormat\\.numberFormat\\.pattern|userEnteredFormat\\.numberFormat\\.type|userEnteredFormat\\.textFormat\\.bold|userEnteredFormat\\.textFormat\\.fontFamily|userEnteredFormat\\.textFormat\\.fontSize|userEnteredFormat\\.textFormat\\.foregroundColor\\.blue|userEnteredFormat\\.textFormat\\.foregroundColor\\.green|userEnteredFormat\\.textFormat\\.foregroundColor\\.red|userEnteredFormat\\.textFormat\\.italic|userEnteredFormat\\.verticalAlignment|userEnteredFormat\\.wrapStrategy)(?:,(?:userEnteredFormat\\.backgroundColor\\.blue|userEnteredFormat\\.backgroundColor\\.green|userEnteredFormat\\.backgroundColor\\.red|userEnteredFormat\\.horizontalAlignment|userEnteredFormat\\.numberFormat\\.pattern|userEnteredFormat\\.numberFormat\\.type|userEnteredFormat\\.textFormat\\.bold|userEnteredFormat\\.textFormat\\.fontFamily|userEnteredFormat\\.textFormat\\.fontSize|userEnteredFormat\\.textFormat\\.foregroundColor\\.blue|userEnteredFormat\\.textFormat\\.foregroundColor\\.green|userEnteredFormat\\.textFormat\\.foregroundColor\\.red|userEnteredFormat\\.textFormat\\.italic|userEnteredFormat\\.verticalAlignment|userEnteredFormat\\.wrapStrategy))*(?![\\s\\S])",
+                  "maxLength": 1024,
+                  "allOf": [
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.backgroundColor\\.blue(?=,|$).*(?:^|,)userEnteredFormat\\.backgroundColor\\.blue(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.backgroundColor\\.green(?=,|$).*(?:^|,)userEnteredFormat\\.backgroundColor\\.green(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.backgroundColor\\.red(?=,|$).*(?:^|,)userEnteredFormat\\.backgroundColor\\.red(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.horizontalAlignment(?=,|$).*(?:^|,)userEnteredFormat\\.horizontalAlignment(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.numberFormat\\.pattern(?=,|$).*(?:^|,)userEnteredFormat\\.numberFormat\\.pattern(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.numberFormat\\.type(?=,|$).*(?:^|,)userEnteredFormat\\.numberFormat\\.type(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.bold(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.bold(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.fontFamily(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.fontFamily(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.fontSize(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.fontSize(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.blue(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.blue(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.green(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.green(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.red(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.red(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.italic(?=,|$).*(?:^|,)userEnteredFormat\\.textFormat\\.italic(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.verticalAlignment(?=,|$).*(?:^|,)userEnteredFormat\\.verticalAlignment(?=,|$)"
+                      }
+                    },
+                    {
+                      "not": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.wrapStrategy(?=,|$).*(?:^|,)userEnteredFormat\\.wrapStrategy(?=,|$)"
+                      }
+                    }
+                  ]
+                },
+                "range": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "endColumnIndex": {
+                      "maximum": 18278,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "endRowIndex": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "sheetId": {
+                      "maximum": 2147483647,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "startColumnIndex": {
+                      "maximum": 18277,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "startRowIndex": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "sheetId",
+                    "startRowIndex",
+                    "endRowIndex",
+                    "startColumnIndex",
+                    "endColumnIndex"
+                  ],
+                  "type": "object",
+                  "x-aegis-ordered-index-pairs": true
+                }
+              },
+              "required": [
+                "range",
+                "cell",
+                "fields"
+              ],
+              "type": "object",
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.backgroundColor\\.blue(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "backgroundColor"
+                            ],
+                            "properties": {
+                              "backgroundColor": {
+                                "required": [
+                                  "blue"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "backgroundColor"
+                              ],
+                              "properties": {
+                                "backgroundColor": {
+                                  "required": [
+                                    "blue"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.backgroundColor\\.green(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "backgroundColor"
+                            ],
+                            "properties": {
+                              "backgroundColor": {
+                                "required": [
+                                  "green"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "backgroundColor"
+                              ],
+                              "properties": {
+                                "backgroundColor": {
+                                  "required": [
+                                    "green"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.backgroundColor\\.red(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "backgroundColor"
+                            ],
+                            "properties": {
+                              "backgroundColor": {
+                                "required": [
+                                  "red"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "backgroundColor"
+                              ],
+                              "properties": {
+                                "backgroundColor": {
+                                  "required": [
+                                    "red"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.horizontalAlignment(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "horizontalAlignment"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "horizontalAlignment"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.numberFormat\\.pattern(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "numberFormat"
+                            ],
+                            "properties": {
+                              "numberFormat": {
+                                "required": [
+                                  "pattern"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "numberFormat"
+                              ],
+                              "properties": {
+                                "numberFormat": {
+                                  "required": [
+                                    "pattern"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.numberFormat\\.type(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "numberFormat"
+                            ],
+                            "properties": {
+                              "numberFormat": {
+                                "required": [
+                                  "type"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "numberFormat"
+                              ],
+                              "properties": {
+                                "numberFormat": {
+                                  "required": [
+                                    "type"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.bold(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "bold"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "bold"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.fontFamily(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "fontFamily"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "fontFamily"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.fontSize(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "fontSize"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "fontSize"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.blue(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "foregroundColor"
+                                ],
+                                "properties": {
+                                  "foregroundColor": {
+                                    "required": [
+                                      "blue"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "foregroundColor"
+                                  ],
+                                  "properties": {
+                                    "foregroundColor": {
+                                      "required": [
+                                        "blue"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.green(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "foregroundColor"
+                                ],
+                                "properties": {
+                                  "foregroundColor": {
+                                    "required": [
+                                      "green"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "foregroundColor"
+                                  ],
+                                  "properties": {
+                                    "foregroundColor": {
+                                      "required": [
+                                        "green"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.foregroundColor\\.red(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "foregroundColor"
+                                ],
+                                "properties": {
+                                  "foregroundColor": {
+                                    "required": [
+                                      "red"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "foregroundColor"
+                                  ],
+                                  "properties": {
+                                    "foregroundColor": {
+                                      "required": [
+                                        "red"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.textFormat\\.italic(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "textFormat"
+                            ],
+                            "properties": {
+                              "textFormat": {
+                                "required": [
+                                  "italic"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "textFormat"
+                              ],
+                              "properties": {
+                                "textFormat": {
+                                  "required": [
+                                    "italic"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.verticalAlignment(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "verticalAlignment"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "verticalAlignment"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "fields"
+                    ],
+                    "properties": {
+                      "fields": {
+                        "pattern": "(?:^|,)userEnteredFormat\\.wrapStrategy(?=,|$)"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cell"
+                    ],
+                    "properties": {
+                      "cell": {
+                        "required": [
+                          "userEnteredFormat"
+                        ],
+                        "properties": {
+                          "userEnteredFormat": {
+                            "required": [
+                              "wrapStrategy"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "cell"
+                      ],
+                      "properties": {
+                        "cell": {
+                          "required": [
+                            "userEnteredFormat"
+                          ],
+                          "properties": {
+                            "userEnteredFormat": {
+                              "required": [
+                                "wrapStrategy"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "repeatCell"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "unmergeCells": {
+              "additionalProperties": false,
+              "properties": {
+                "range": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "endColumnIndex": {
+                      "maximum": 18278,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "endRowIndex": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "sheetId": {
+                      "maximum": 2147483647,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "startColumnIndex": {
+                      "maximum": 18277,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "startRowIndex": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "sheetId",
+                    "startRowIndex",
+                    "endRowIndex",
+                    "startColumnIndex",
+                    "endColumnIndex"
+                  ],
+                  "type": "object",
+                  "x-aegis-ordered-index-pairs": true
+                }
+              },
+              "required": [
+                "range"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "unmergeCells"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "updateDimensionProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "fields": {
+                  "enum": [
+                    "pixelSize"
+                  ],
+                  "type": "string"
+                },
+                "properties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "pixelSize": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "pixelSize"
+                  ],
+                  "type": "object"
+                },
+                "range": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dimension": {
+                      "enum": [
+                        "ROWS",
+                        "COLUMNS"
+                      ],
+                      "type": "string"
+                    },
+                    "endIndex": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "sheetId": {
+                      "maximum": 2147483647,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "startIndex": {
+                      "maximum": 1000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "sheetId",
+                    "dimension",
+                    "startIndex",
+                    "endIndex"
+                  ],
+                  "type": "object",
+                  "x-aegis-ordered-index-pairs": true,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "dimension": {
+                            "const": "COLUMNS"
+                          }
+                        },
+                        "required": [
+                          "dimension"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "startIndex": {
+                            "maximum": 18277
+                          },
+                          "endIndex": {
+                            "maximum": 18278
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "range",
+                "properties",
+                "fields"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "updateDimensionProperties"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "addChart": {
+              "additionalProperties": false,
+              "properties": {
+                "chart": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "position": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "overlayPosition": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anchorCell": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "columnIndex": {
+                                  "maximum": 18277,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "rowIndex": {
+                                  "maximum": 1000000,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "sheetId": {
+                                  "maximum": 2147483647,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "sheetId",
+                                "rowIndex",
+                                "columnIndex"
+                              ],
+                              "type": "object"
+                            },
+                            "heightPixels": {
+                              "maximum": 1000000,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "widthPixels": {
+                              "maximum": 1000000,
+                              "minimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "anchorCell"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "overlayPosition"
+                      ],
+                      "type": "object"
+                    },
+                    "spec": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "basicChart": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "chartType": {
+                              "enum": [
+                                "BAR",
+                                "COLUMN",
+                                "LINE",
+                                "AREA",
+                                "SCATTER",
+                                "COMBO"
+                              ],
+                              "type": "string"
+                            },
+                            "domains": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "domain": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "sourceRange": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "sources": {
+                                            "items": {
+                                              "additionalProperties": false,
+                                              "properties": {
+                                                "endColumnIndex": {
+                                                  "maximum": 18278,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "endRowIndex": {
+                                                  "maximum": 1000000,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "sheetId": {
+                                                  "maximum": 2147483647,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "startColumnIndex": {
+                                                  "maximum": 18277,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "startRowIndex": {
+                                                  "maximum": 1000000,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                }
+                                              },
+                                              "required": [
+                                                "sheetId",
+                                                "startRowIndex",
+                                                "endRowIndex",
+                                                "startColumnIndex",
+                                                "endColumnIndex"
+                                              ],
+                                              "type": "object",
+                                              "x-aegis-ordered-index-pairs": true
+                                            },
+                                            "maxItems": 20,
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "x-aegis-chart-sources": true,
+                                            "description": "Each source must have exactly one unit-length dimension. All sources in a domain or series must use the same row or column orientation. Blocks must ascend without overlap along the varying axis. Perpendicular coordinates may change, including the provider-documented shifted-column example; absolute coordinates may differ between domain and series lists."
+                                          }
+                                        },
+                                        "required": [
+                                          "sources"
+                                        ],
+                                        "type": "object"
+                                      }
+                                    },
+                                    "required": [
+                                      "sourceRange"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "domain"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 1,
+                              "minItems": 1,
+                              "type": "array"
+                            },
+                            "headerCount": {
+                              "maximum": 1000000,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "legendPosition": {
+                              "enum": [
+                                "BOTTOM_LEGEND",
+                                "LEFT_LEGEND",
+                                "RIGHT_LEGEND",
+                                "TOP_LEGEND",
+                                "NO_LEGEND"
+                              ],
+                              "type": "string"
+                            },
+                            "series": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "series": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "sourceRange": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "sources": {
+                                            "items": {
+                                              "additionalProperties": false,
+                                              "properties": {
+                                                "endColumnIndex": {
+                                                  "maximum": 18278,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "endRowIndex": {
+                                                  "maximum": 1000000,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "sheetId": {
+                                                  "maximum": 2147483647,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "startColumnIndex": {
+                                                  "maximum": 18277,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                },
+                                                "startRowIndex": {
+                                                  "maximum": 1000000,
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                }
+                                              },
+                                              "required": [
+                                                "sheetId",
+                                                "startRowIndex",
+                                                "endRowIndex",
+                                                "startColumnIndex",
+                                                "endColumnIndex"
+                                              ],
+                                              "type": "object",
+                                              "x-aegis-ordered-index-pairs": true
+                                            },
+                                            "maxItems": 20,
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "x-aegis-chart-sources": true,
+                                            "description": "Each source must have exactly one unit-length dimension. All sources in a domain or series must use the same row or column orientation. Blocks must ascend without overlap along the varying axis. Perpendicular coordinates may change, including the provider-documented shifted-column example; absolute coordinates may differ between domain and series lists."
+                                          }
+                                        },
+                                        "required": [
+                                          "sources"
+                                        ],
+                                        "type": "object"
+                                      }
+                                    },
+                                    "required": [
+                                      "sourceRange"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "targetAxis": {
+                                    "enum": [
+                                      "LEFT_AXIS",
+                                      "RIGHT_AXIS"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "series"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 20,
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "chartType",
+                            "domains",
+                            "series"
+                          ],
+                          "type": "object",
+                          "x-aegis-chart-source-counts": true,
+                          "description": "Domain and all series must have equal source counts. Corresponding blocks must share row/column orientation and vector length, while absolute coordinates may differ."
+                        },
+                        "title": {
+                          "maxLength": 32768,
+                          "minLength": 1,
+                          "type": "string",
+                          "x-aegis-max-utf8-bytes": 131072
+                        }
+                      },
+                      "required": [
+                        "basicChart"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "spec",
+                    "position"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "chart"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "addChart"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "maxItems": 50,
+    "minItems": 1,
+    "type": "array",
+    "x-aegis-max-repeat-cell-cells": 10000,
+    "description": "repeatCell formatting is limited to 10,000 affected cells across the whole batch. Rectangle areas are summed conservatively, including overlaps. Explicit rowCount \u00d7 columnCount areas for all addSheet requests are also summed against the current 20-million-cell spreadsheet ceiling. Existing tabs and unspecified dimensions remain provider-validated.",
+    "x-aegis-max-new-grid-cells": 20000000
+  },
+  "outputs": {
+    "docs.update_doc": {
+      "description": "Google provider acknowledgement only. The mutation was accepted; individual requested edits are not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt only; not independent content verification.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "drive.copy_file": {
+      "description": "A file resource. Provider acknowledgement only; the copy is not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt only; not independent copy verification.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "drive.create_file": {
+      "description": "A file resource. Provider acknowledgement only; the new file and its content are not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt and metadata readback only; not independent file creation or content verification.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "gmail.create_draft": {
+      "description": "Details of a draft. A create_draft receipt without independent freshness or approved-content association carries PROVIDER_ACKNOWLEDGED_ONLY; comparable verified drafts may omit the marker.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "The provider acknowledged the draft write, but the receipt and readback do not independently establish draft freshness or association with the approved content."
+      },
+      "content": null
+    },
+    "gmail.create_filter": {
+      "description": "Details of a filter. A create_filter receipt without independent freshness or approved-content association carries PROVIDER_ACKNOWLEDGED_ONLY; verified outputs may omit the marker. Unmarked results require a nonempty resource identifier. Runtime-validated acknowledgement-only public results may omit the identifier when authoritative receipt evidence remains private; any supplied identifier must be nonempty.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "The provider acknowledged the write, but matching post-write list readback does not independently establish creation freshness or association with this invocation."
+      },
+      "content": null
+    },
+    "gmail.create_label": {
+      "description": "Details of a label. A create_label receipt without independent freshness or approved-content association carries PROVIDER_ACKNOWLEDGED_ONLY; verified outputs may omit the marker. Unmarked results require a nonempty resource identifier. Runtime-validated acknowledgement-only public results may omit the identifier when authoritative receipt evidence remains private; any supplied identifier must be nonempty.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "The provider acknowledged the write, but matching post-write list readback does not independently establish creation freshness or association with this invocation."
+      },
+      "content": null
+    },
+    "gmail.forward": {
+      "description": "Message receipt for a Gmail forward. A different returned message ID, SENT state and recipient roles do not establish freshness or association with the approved forwarded content. Uncontradicted forward receipts therefore carry verification=PROVIDER_ACKNOWLEDGED_ONLY; this reports provider acknowledgement rather than independent proof that a new forward was sent.",
+      "verification": {
+        "description": "Required on every accepted forward receipt. Provider acknowledgement does not prove that the approved forward was newly sent.",
+        "type": "string",
+        "enum": [
+          "PROVIDER_ACKNOWLEDGED_ONLY"
+        ]
+      },
+      "content": null
+    },
+    "gmail.mark_message_spam": {
+      "description": "Google provider acknowledgement only. Independent Spam-state verification is unavailable via the official Gmail MCP read contract.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Google returned a successful empty response for the requested Spam operation; the runtime has not independently verified the resulting mailbox state.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "gmail.mark_thread_spam": {
+      "description": "Google provider acknowledgement only. Independent Spam-state verification is unavailable via the official Gmail MCP read contract.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Google returned a successful empty response for the requested Spam operation; the runtime has not independently verified the resulting mailbox state.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "gmail.reply": {
+      "description": "Reply message receipt. Comparable explicit content is verified only when present and no approved transformation prevents comparison. Metadata-only evidence or approved signature transformations are acknowledged, not independently content-verified, and carry verification=PROVIDER_ACKNOWLEDGED_ONLY. Matching comparable content retains the existing unmarked response shape.",
+      "verification": {
+        "description": "Present when the reply is acknowledged without independent content verification; it does not claim that metadata-only or transformed content matches the approved body.",
+        "type": "string",
+        "enum": [
+          "PROVIDER_ACKNOWLEDGED_ONLY"
+        ]
+      },
+      "content": null
+    },
+    "gmail.send_message": {
+      "description": "Message receipt from Gmail. Standalone send_message requests without replyToMessageId or replyThreadId return verification=PROVIDER_ACKNOWLEDGED_ONLY: the returned message ID, SENT label and recipient roles do not establish freshness or association with the approved new content. The optional marker reports an uncontradicted provider acknowledgement, not independent send verification. Thread-bound sends retain their existing preflight-history and readback checks.",
+      "verification": {
+        "description": "Present for an acknowledgement-only result; it does not prove that the approved new message was sent.",
+        "type": "string",
+        "enum": [
+          "PROVIDER_ACKNOWLEDGED_ONLY"
+        ]
+      },
+      "content": null
+    },
+    "gmail.unmark_message_spam": {
+      "description": "Google provider acknowledgement only. Independent Spam-state verification is unavailable via the official Gmail MCP read contract. Unmarking Spam does not restore the Inbox label.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Google returned a successful empty response for the requested Spam operation; the runtime has not independently verified the resulting mailbox state.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "gmail.unmark_thread_spam": {
+      "description": "Google provider acknowledgement only. Independent Spam-state verification is unavailable via the official Gmail MCP read contract. Unmarking Spam does not restore the Inbox label.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Google returned a successful empty response for the requested Spam operation; the runtime has not independently verified the resulting mailbox state.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "sheets.append_values": {
+      "description": "Google provider acknowledgement only. The mutation was accepted; individual requested edits are not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt only; not independent content verification. Added only after runtime validation of authoritative receipt identity and action-specific fields, which can remain private when the public structured output is absent or partial.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "sheets.batch_clear_values": {
+      "description": "Provider acknowledgement only; cleared cell values are not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt and spreadsheet metadata readback only; not independent verification that cells are blank. Added only after runtime validation of authoritative receipt identity and action-specific fields, which can remain private when the public structured output is absent or partial.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "sheets.copy_sheet_to_another_spreadsheet": {
+      "description": "Provider receipt and destination tab membership are confirmed; creation freshness is not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider acknowledgement after the returned sheetId is found in the destination workbook; not independent creation freshness verification.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "sheets.insert_dimension": {
+      "description": "Google provider acknowledgement only. The mutation was accepted; individual requested edits are not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt only; not independent content verification. Added only after runtime validation of authoritative receipt identity and action-specific fields, which can remain private when the public structured output is absent or partial.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "sheets.update_formulas": {
+      "description": "",
+      "verification": null,
+      "content": {
+        "additionalProperties": {
+          "description": "Properties of the object."
+        },
+        "description": "The [`spreadsheets.values.update` response](https://developers.google.com/workspace/sheets/api/reference/rest/v4/UpdateValuesResponse), in the JSON format of the Sheets API, plus a `status` field. At least one recognized, typed receipt field is required. This provider receipt is separate from the runtime's independent typed-cell grid readback; the schema alone does not verify requested cell effects.",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success"
+          },
+          "spreadsheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32768
+          },
+          "updatedRange": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32768
+          },
+          "updatedRows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedColumns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedCells": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "status"
+            ]
+          },
+          {
+            "required": [
+              "spreadsheetId"
+            ]
+          },
+          {
+            "required": [
+              "updatedRange"
+            ]
+          },
+          {
+            "required": [
+              "updatedRows"
+            ]
+          },
+          {
+            "required": [
+              "updatedColumns"
+            ]
+          },
+          {
+            "required": [
+              "updatedCells"
+            ]
+          }
+        ]
+      }
+    },
+    "sheets.update_spreadsheet": {
+      "description": "Google provider acknowledgement only. The mutation was accepted; individual requested edits are not independently verified.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "Provider receipt only; not independent content verification. Added only after runtime validation of authoritative receipt identity and action-specific fields, which can remain private when the public structured output is absent or partial.",
+        "type": "string"
+      },
+      "content": null
+    },
+    "sheets.update_values": {
+      "description": "",
+      "verification": null,
+      "content": {
+        "additionalProperties": {
+          "description": "Properties of the object."
+        },
+        "description": "The [`spreadsheets.values.update` response](https://developers.google.com/workspace/sheets/api/reference/rest/v4/UpdateValuesResponse), in the JSON format of the Sheets API, plus a `status` field. At least one recognized, typed receipt field is required. This provider receipt is separate from the runtime's independent typed-cell grid readback; the schema alone does not verify requested cell effects.",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success"
+          },
+          "spreadsheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32768
+          },
+          "updatedRange": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32768
+          },
+          "updatedRows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedColumns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedCells": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "status"
+            ]
+          },
+          {
+            "required": [
+              "spreadsheetId"
+            ]
+          },
+          {
+            "required": [
+              "updatedRange"
+            ]
+          },
+          {
+            "required": [
+              "updatedRows"
+            ]
+          },
+          {
+            "required": [
+              "updatedColumns"
+            ]
+          },
+          {
+            "required": [
+              "updatedCells"
+            ]
+          }
+        ]
+      }
+    },
+    "slides.update_presentation": {
+      "description": "Google provider acknowledgement only. The batch was accepted and a changed presentation revision was observed; individual requested edits are not independently verified. This receipt does not return the observed revision token. Before another edit, obtain a fresh read_presentation with fields [\"presentationId\", \"revisionId\"] and use content.revisionId; without it, governed editing is unavailable.",
+      "verification": {
+        "const": "PROVIDER_ACKNOWLEDGED_ONLY",
+        "description": "The Google batch was accepted and a changed presentation revision was observed. Individual requested edits are not independently verified.",
+        "type": "string"
+      },
+      "content": null
+    }
+  },
+  "backendExcerpts": [
+    "            if p == \"gmail\" and a in {\"trash_thread\", \"mark_thread_spam\"}:\n                # The provider accepts only threadId, without an atomic member\n                # condition. Even a last-moment read cannot stop a new message\n                # arriving after approval or a later provider approval. Never\n                # dispatch a whole-thread mutation under an enumerated promise.\n                raise Blocked(\"GOOGLE_THREAD_SCOPE_UNAVAILABLE\")\n",
+    "        if (product, action) == (\"sheets\", \"update_spreadsheet\"):\n            for request in args.get(\"requests\", []):\n                # Merging populated cells can discard contents; the audit-only\n                # batch has no approval contract for that loss.\n                if \"mergeCells\" in request:\n                    raise Blocked(\"GOOGLE_INPUT_REJECTED\")\n                if \"repeatCell\" in request:\n                    try:\n                        check_repeat_cell_format_mask(request[\"repeatCell\"])\n                    except (TypeError, ValueError, AttributeError):\n                        raise Blocked(\"GOOGLE_INPUT_REJECTED\") from None\n                if \"updateSheetProperties\" in request:\n                    try:\n                        check_sheet_property_mask(request[\"updateSheetProperties\"])\n                    except (TypeError, ValueError, AttributeError):\n                        raise Blocked(\"GOOGLE_INPUT_REJECTED\") from None\n"
+  ]
+}

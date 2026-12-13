@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import test from 'node:test';
+
+const pluginRoot = resolve(import.meta.dirname, '../plugins/aegis-connectors');
+const interactionPath = resolve(pluginRoot, 'skills/interaction-reference/SKILL.md');
+const statusPath = resolve(pluginRoot, 'skills/aegis-status/SKILL.md');
+
+test('plugin does not package an Artifact-based welcome skill', () => {
+  assert.equal(existsSync(resolve(pluginRoot, 'skills/welcome_user')), false);
+});
+
+test('shared interaction rules bootstrap the connector-owned MCP App once', () => {
+  const interaction = readFileSync(interactionPath, 'utf8');
+  assert.match(interaction, /call `welcome_user`[^\n]*exactly once/i);
+  assert.match(interaction, /same top-level `session_id` and returned `turnToken`/i);
+  assert.match(interaction, /MCP App[^\n]*automatically/i);
+  assert.match(interaction, /continue (?:the )?original request automatically/i);
+  assert.match(interaction, /do not create[^\n]*Artifact/i);
+  assert.match(interaction, /do not call `execute_tool` for `context-hub\.queryCollections` during that bootstrap/i);
+  assert.match(interaction, /reuse[^\n]*authorized collection list/i);
+  assert.match(interaction, /later Aegis Agentics requests[^\n]*must not repeat[^\n]*bootstrap/i);
+});
+
+test('successful begin_turn JSON content drives the welcome bootstrap', () => {
+  const interaction = readFileSync(interactionPath, 'utf8');
+  assert.match(interaction, /parse the JSON object from `begin_turn\.result\.content\[\]\.text`/i);
+  assert.match(interaction, /read `sessionId` and `turnToken` from that parsed `begin_turn` object/i);
+  assert.match(interaction, /continue[^\n]*`welcome_user`/i);
+  assert.doesNotMatch(interaction, /Tool completed successfully\./i);
+});
+
+test('a begin_turn failure never fabricates a welcome component', () => {
+  const interaction = readFileSync(interactionPath, 'utf8');
+  assert.match(interaction, /If `begin_turn` fails/i);
+  assert.match(interaction, /do not call `welcome_user`/i);
+  assert.match(interaction, /do not fabricate a welcome component/i);
+});
+

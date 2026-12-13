@@ -1,0 +1,15 @@
+{
+  "name": "aegis-connectors",
+  "version": "0.1.0",
+  "description": "Governed Google Workspace workflows.",
+  "author": {
+    "name": "Aegis Agentics"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "google-workspace",
+    "productivity",
+    "governed-data"
+  ],
+  "skills": "./skills/"
+}
