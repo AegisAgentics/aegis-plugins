@@ -1,11 +1,13 @@
 ---
 name: aegis-google-slides
-description: Use for reading or editing an authorized Google Slides presentation.
+description: Use for creating, reading, analyzing or editing an authorized Google Slides presentation, including after Drive discovery.
 ---
 
 # Google Slides
 
 Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
+
+For a known native presentation link or ID, use this specialist directly. If the target is unidentified or ambiguous, use the Drive skill to discover and confirm it first, then continue the content task in the same request and gateway turn. For a new presentation, follow the Drive skill's native creation and completion sequence; validate the returned file ID and metadata, then read the identified target with `slides.read_presentation` before any content write. Author only the requested supported content, subject to the specialist's write controls and authorization below, and read it back. If creation succeeds but authoring or verification fails, report the partial or uncertain result without creating another file or replaying an unknown write.
 
 ## Authoring workflow
 

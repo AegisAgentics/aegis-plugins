@@ -1,6 +1,6 @@
 {
   "name": "aegis-google-drive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Governed Google Drive, Docs, Sheets and Slides workflows.",
   "author": {
     "name": "Aegis Agentics"
