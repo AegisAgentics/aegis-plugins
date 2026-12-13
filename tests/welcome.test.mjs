@@ -22,6 +22,19 @@ test('gateway failures stop without fallback and tokens stay scoped', () => {
  const s = read('aegis-connectors');
  assert.match(s, /On explicit error or failed call, stop without retry/);
  assert.match(s, /retry exactly once/);
- assert.match(s, /`turnToken` only for the current request/);
+ assert.match(s, /`turnToken` and `turnCorrelationId` only for the current request/);
  assert.match(s, /fail closed/);
+});
+
+
+test('bidirectional FMCap handoff preserves trusted turn fields', () => {
+ const s = read('aegis-connectors');
+ // FMCap starts the request: the Google route accepts its current session and token.
+ assert.match(s, /FMCap has already started a valid turn[\s\S]*?returned `sessionId` and current `turnToken`[\s\S]*?returned `turnCorrelationId` unchanged/);
+ // Google starts the request: the receiving FMCap route gets every field it needs.
+ assert.match(s, /Read `sessionId`, `turnToken`, and `turnCorrelationId` from that parsed `begin_turn` object/);
+ assert.match(s, /pass the actual returned `sessionId`, `turnToken`, and `turnCorrelationId` unchanged/);
+ assert.match(s, /do not invent it or hand off an incomplete turn/);
+ assert.match(s, /FMCap must start its own turn under its own attribution/);
+ assert.match(s, /Never mix a token with another session/);
 });
