@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
-const base = resolve(import.meta.dirname, '../plugins/aegis-connectors/skills');
-const read = (name) => readFileSync(resolve(base, name, 'SKILL.md'), 'utf8');
+const owner = name => name === 'aegis-google-gmail' ? 'aegis-gmail' : name === 'aegis-google-calendar' ? 'aegis-google-calendar' : 'aegis-google-drive';
+const read = (name) => readFileSync(resolve(import.meta.dirname, '../plugins', owner(name), 'skills', name, 'SKILL.md'), 'utf8');
 const actions = {
  gmail: 'search_threads get_thread get_message list_labels list_drafts get_draft list_filters create_draft update_draft send_message reply forward label_message label_thread unlabel_message unlabel_thread update_message_labels create_label update_label create_filter trash_message trash_thread untrash_message untrash_thread mark_message_spam mark_thread_spam unmark_message_spam unmark_thread_spam',
  drive: 'search_files get_file_metadata list_recent_files list_shared_drives get_shared_drive_metadata read_file_content download_file_content list_file_revisions create_file copy_file update_file',
@@ -51,14 +51,19 @@ test('documented gateway examples use the installed descriptor keys', () => {
  assert.equal(execute.server_id, 'google-workspace');
 });
 
-test('connector attribution and hidden references resolve to this plugin', () => {
- const interaction = read('interaction-reference');
- assert.match(interaction, /"pluginId": "aegis-connectors"/);
- assert.match(interaction, /"pluginVersion": "0\.2\.0"/);
- for (const product of Object.keys(actions)) {
-  const text = read(`aegis-google-${product}`);
-  assert.match(text, /`aegis-connectors:interaction-reference`/);
-  assert.match(text, /`aegis-connectors:google-workspace-reference`/);
+test('each provider owns its skills and has matching attribution and hidden references', () => {
+ for (const [pkg, products] of Object.entries({'aegis-google-drive':['drive','docs','sheets','slides'], 'aegis-gmail':['gmail'], 'aegis-google-calendar':['calendar']})) {
+  const local = name => readFileSync(resolve(import.meta.dirname, '../plugins', pkg, 'skills', name, 'SKILL.md'), 'utf8');
+  const interaction = local('interaction-reference');
+  assert.ok(interaction.includes(`"pluginId": "${pkg}"`));
+  assert.ok(interaction.includes('"pluginVersion": "0.1.0"'));
+  assert.match(interaction, /FMCap or another installed provider package has already started a valid turn/);
+  assert.match(interaction, /same-request handoff to FMCap or another installed provider package/);
+  for (const product of products) {
+   const text = local(`aegis-google-${product}`);
+   assert.ok(text.includes(`\`${pkg}:interaction-reference\``));
+   assert.ok(text.includes(`\`${pkg}:google-workspace-reference\``));
+  }
+  assert.ok(local('google-workspace-reference').includes(`\`${pkg}:interaction-reference\``));
  }
- assert.match(read('google-workspace-reference'), /`aegis-connectors:interaction-reference`/);
 });

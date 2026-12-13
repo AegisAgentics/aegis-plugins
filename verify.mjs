@@ -8,18 +8,11 @@ import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REPOSITORY_ROOT = dirname(fileURLToPath(import.meta.url));
-const PLUGIN_ROOT = 'plugins/aegis-connectors';
-const EXPECTED_SKILLS = new Map([
-  ['interaction-reference', true],
-  ['google-workspace-reference', true],
-  ['aegis-google-gmail', false],
-  ['aegis-google-drive', false],
-  ['aegis-google-docs', false],
-  ['aegis-google-sheets', false],
-  ['aegis-google-slides', false],
-  ['aegis-google-calendar', false],
-
-]);
+const PACKAGES = {
+  'aegis-google-drive': ['aegis-google-drive', 'aegis-google-docs', 'aegis-google-sheets', 'aegis-google-slides'],
+  'aegis-gmail': ['aegis-google-gmail'],
+  'aegis-google-calendar': ['aegis-google-calendar'],
+};
 const ENDPOINT_FIELDS = /(?:^|[\n{,])\s*(?:["'](?:mcpServers|serverUrl|command|args)["']|(?:mcpServers|serverUrl|command|args))\s*:/im;
 const EXTERNAL_RESEARCH_ACTION = /\b(?:use|call|run|perform|conduct|search|browse|look up)\b[^\n]{0,60}\b(?:public[- ]?web|web|internet|online|WebSearch|browser_search|search_web)\b/i;
 const EXTERNAL_RESEARCH_NEGATION = /\b(?:do not|don't|never|no|without|must not|cannot|can't)\b[^\n]{0,80}\b(?:public[- ]?web|web|internet|online|WebSearch|browser_search|search_web)\b/i;
@@ -117,78 +110,48 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     return errors;
   }
 
-  for (const required of [
-    'package.json',
-    '.claude-plugin/marketplace.json',
-    `${PLUGIN_ROOT}/.claude-plugin/plugin.json`,
-    'plugins/aegis-agentics/.claude-plugin/plugin.json',
-  ]) {
+  for (const required of ['package.json', '.claude-plugin/marketplace.json', ...[...Object.keys(PACKAGES), 'aegis-agentics'].map(name => `plugins/${name}/.claude-plugin/plugin.json`)]) {
     add(errors, files.includes(required), `${required}: missing required file`);
   }
-  if (errors.some((error) => error.includes('missing required file'))) return errors;
-
-  let pkg;
+  if (errors.length) return errors;
   let marketplace;
-  let plugin;
-  try {
-    pkg = readJson(resolve(absoluteRoot, 'package.json'));
-    marketplace = readJson(resolve(absoluteRoot, '.claude-plugin/marketplace.json'));
-    plugin = readJson(resolve(absoluteRoot, PLUGIN_ROOT, '.claude-plugin/plugin.json'));
-  } catch (error) {
-    errors.push(error.message);
-    return errors;
-  }
-
-  add(errors, pkg.name === 'aegis-connectors-claude-plugin', 'package.json: unexpected package name');
-  add(errors, pkg.engines?.node === '>=22', 'package.json: Node engine must be >=22');
-  add(errors, plugin.name === 'aegis-connectors', 'plugin.json: unexpected plugin name');
-  add(errors, !('displayName' in plugin), 'plugin.json: displayName is not supported by the Claude manifest schema');
-  add(errors, plugin.skills === './skills/', 'plugin.json: skills path must be ./skills/');
-  add(errors, plugin.version === pkg.version, 'plugin.json: version differs from package.json');
-  add(errors, marketplace.plugins?.length === 2, 'marketplace.json: expected two local plugins');
-  const generic = readJson(resolve(absoluteRoot, 'plugins/aegis-agentics/.claude-plugin/plugin.json'));
-  const genericEntry = marketplace.plugins?.find((entry) => entry.name === 'aegis-agentics');
-  add(errors, generic.name === 'aegis-agentics' && generic.version === '0.5.0' && generic.skills === './skills/', 'generic plugin identity invalid');
-  add(errors, genericEntry?.source === './plugins/aegis-agentics' && genericEntry?.version === generic.version, 'generic marketplace entry invalid');
-  const genericPrefix = 'plugins/aegis-agentics/skills/';
-  const genericNames = files.filter((file) => file.startsWith(genericPrefix) && file.endsWith('/SKILL.md')).map((file) => file.slice(genericPrefix.length, -'/SKILL.md'.length)).sort();
-  add(errors, JSON.stringify(genericNames) === JSON.stringify(['aegis-knowledge-search', 'aegis-status', 'interaction-reference']), 'generic skill inventory invalid');
-  for (const name of genericNames) {
-    try {
-      const parsed = parseFrontmatter(readFileSync(resolve(absoluteRoot, genericPrefix, name, 'SKILL.md'), 'utf8'));
-      add(errors, parsed.attributes.name === name && (name === 'interaction-reference' ? parsed.attributes['user-invocable'] === 'false' : !('user-invocable' in parsed.attributes)), `generic skill ${name}: invalid frontmatter`);
-    } catch (error) { errors.push(`generic skill ${name}: ${error.message}`); }
-  }
-  add(errors, marketplace.plugins?.[0]?.name === 'aegis-connectors', 'marketplace.json: unexpected plugin name');
-  add(errors, marketplace.plugins?.[0]?.source === './plugins/aegis-connectors', 'marketplace.json: unexpected source');
-  add(errors, marketplace.plugins?.[0]?.version === pkg.version, 'marketplace.json: version differs from package.json');
-
-  const skillPrefix = `${PLUGIN_ROOT}/skills/`;
-  const skillFiles = files.filter((file) => file.startsWith(skillPrefix) && file.endsWith('/SKILL.md'));
-  const skillNames = skillFiles.map((file) => file.slice(skillPrefix.length, -'/SKILL.md'.length)).sort();
-  add(
-    errors,
-    JSON.stringify(skillNames) === JSON.stringify([...EXPECTED_SKILLS.keys()].sort()),
-    `skill inventory: expected exactly ${[...EXPECTED_SKILLS.keys()].sort().join(', ')}`,
-  );
-
-  for (const [name, hidden] of EXPECTED_SKILLS) {
-    const relativePath = `${skillPrefix}${name}/SKILL.md`;
-    if (!files.includes(relativePath)) continue;
-    try {
-      const parsed = parseFrontmatter(readFileSync(resolve(absoluteRoot, relativePath), 'utf8'));
-      add(errors, parsed.attributes.name === name, `${relativePath}: frontmatter name must match directory`);
-      if (hidden) {
-        add(errors, parsed.attributes['user-invocable'] === 'false', `${relativePath}: hidden skill must set user-invocable: false`);
-      } else {
-        add(errors, !('user-invocable' in parsed.attributes), `${relativePath}: visible skill must not set user-invocable`);
-      }
-    } catch (error) {
-      errors.push(`${relativePath}: ${error.message}`);
+  try { marketplace = readJson(resolve(absoluteRoot, '.claude-plugin/marketplace.json')); }
+  catch (error) { return [error.message]; }
+  const expectedPackages = [...Object.keys(PACKAGES), 'aegis-agentics'];
+  add(errors, marketplace.name === 'aegis-connectors', 'marketplace identifier changed');
+  add(errors, JSON.stringify((marketplace.plugins ?? []).map(p => p.name).sort()) === JSON.stringify([...expectedPackages].sort()), 'marketplace: expected exactly four unique packages');
+  add(errors, !files.some(f => f.startsWith('plugins/aegis-connectors/')), 'old combined package must be removed');
+  for (const name of expectedPackages) {
+    const prefix = `plugins/${name}/skills/`;
+    let plugin;
+    try { plugin = readJson(resolve(absoluteRoot, `plugins/${name}/.claude-plugin/plugin.json`)); }
+    catch (error) { errors.push(error.message); continue; }
+    const entry = marketplace.plugins?.find(p => p.name === name);
+    const version = name === 'aegis-agentics' ? '0.5.0' : '0.1.0';
+    add(errors, plugin.name === name && plugin.version === version && plugin.skills === './skills/' && !('displayName' in plugin), `${name}: invalid manifest`);
+    add(errors, entry?.source === `./plugins/${name}` && entry?.version === plugin.version, `${name}: marketplace entry mismatch`);
+    const expected = name === 'aegis-agentics' ? ['aegis-knowledge-search', 'aegis-status', 'interaction-reference'] : [...PACKAGES[name], 'interaction-reference', 'google-workspace-reference'];
+    const actual = files.filter(f => f.startsWith(prefix) && f.endsWith('/SKILL.md')).map(f => f.slice(prefix.length, -'/SKILL.md'.length));
+    add(errors, JSON.stringify(actual.sort()) === JSON.stringify(expected.sort()), `${name}: skill inventory mismatch`);
+    for (const skill of actual) {
+      const path = `${prefix}${skill}/SKILL.md`;
+      try {
+        const parsed = parseFrontmatter(readFileSync(resolve(absoluteRoot, path), 'utf8'));
+        const hidden = skill.endsWith('-reference');
+        add(errors, parsed.attributes.name === skill && (hidden ? parsed.attributes['user-invocable'] === 'false' : !('user-invocable' in parsed.attributes)), `${path}: invalid frontmatter`);
+        if (name !== 'aegis-agentics') {
+          for (const match of parsed.body.matchAll(/`(aegis-[a-z-]+):([a-z-]+)`/g)) {
+            add(errors, match[1] === name && expected.includes(match[2]), `${path}: unresolved qualified skill ${match[0]}`);
+          }
+          if (skill === 'interaction-reference') {
+            add(errors, parsed.body.includes(`"pluginId": "${name}"`) && parsed.body.includes(`"pluginVersion": "${version}"`), `${path}: attribution mismatch`);
+          }
+        }
+      } catch (error) { errors.push(`${path}: ${error.message}`); }
     }
   }
 
-  for (const file of files.filter((path) => path.startsWith(`${PLUGIN_ROOT}/`) || path.startsWith('plugins/aegis-agentics/'))) {
+  for (const file of files.filter((path) => path.startsWith('plugins/'))) {
     if (file.endsWith('/.mcp.json')) {
       errors.push(`${file}: packaged MCP configuration is prohibited`);
       continue;

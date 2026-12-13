@@ -5,7 +5,7 @@ description: Use for authorized Google Drive discovery, reading, native file cre
 
 # Google Drive
 
-Load `aegis-connectors:interaction-reference` and `aegis-connectors:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
+Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
 Find a specific file using `drive.search_files` or `drive.list_recent_files`, and inspect `drive.get_file_metadata`. Explore authorized shared drives with `drive.list_shared_drives` and `drive.get_shared_drive_metadata`; inspect history with `drive.list_file_revisions`. Read supported content using `drive.read_file_content`. For `drive.download_file_content`, deliver only an authorized backend artifact returned by the service; if delivery is unavailable, say so.
 

@@ -5,7 +5,7 @@ description: Use for reading or editing an authorized Google Slides presentation
 
 # Google Slides
 
-Load `aegis-connectors:interaction-reference` and `aegis-connectors:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
+Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
 ## Authoring workflow
 

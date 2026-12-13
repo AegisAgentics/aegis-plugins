@@ -5,7 +5,7 @@ import test from 'node:test';
 
 // These are static contract checks, not backend execution or model acceptance tests.
 const fixture = JSON.parse(readFileSync(resolve(import.meta.dirname, 'fixtures/google-workspace-contracts.json')));
-const skill = name => readFileSync(resolve(import.meta.dirname, '../plugins/aegis-connectors/skills', name, 'SKILL.md'), 'utf8');
+const skill = name => readFileSync(resolve(import.meta.dirname, '../plugins', name === 'aegis-google-gmail' ? 'aegis-gmail' : 'aegis-google-drive', 'skills', name, 'SKILL.md'), 'utf8');
 const requests = fixture.sheetsRequests.items.oneOf;
 const repeat = requests.find(x => x.properties.repeatCell).properties.repeatCell;
 

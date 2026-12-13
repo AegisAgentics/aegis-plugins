@@ -5,7 +5,7 @@ description: Use for reading or editing an authorized Google Doc.
 
 # Google Docs
 
-Load `aegis-connectors:interaction-reference` and `aegis-connectors:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
+Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
 Find the intended document with the Drive skill when necessary. Use `docs.read_doc` with documentId to inspect the actual document, including the relevant tab, paragraph structure, text runs and current revision. Use `docs.update_doc` with documentId, requests, and writeControl. A fresh Docs `revisionId` from the identified document is required as `writeControl.requiredRevisionId`; never substitute a Drive etag or revision. If the actual revision is absent, stop the write.
 

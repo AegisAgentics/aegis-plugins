@@ -1,27 +1,25 @@
-# Aegis plugins for Claude
+# Aegis marketplace
 
-This private marketplace contains two independently installable packages: `aegis-connectors` for governed Google Workspace workflows and `aegis-agentics` for organizational knowledge and status. Install only the packages your team needs. The plugin IDs and marketplace ID `aegis-connectors` remain stable; the neutral repository is `AegisAgentics/aegis-plugins`.
+This private marketplace has four independently installable packages: `aegis-google-drive` for Drive, Docs, Sheets and Slides; `aegis-gmail` for Gmail; `aegis-google-calendar` for read-only Calendar; and optional `aegis-agentics` for organizational knowledge and status. The marketplace identifier remains `aegis-connectors`. Existing FMCap workflows retain their separate package.
 
-Aegis Connectors supplies `/aegis-connectors:aegis-google-gmail`, `/aegis-connectors:aegis-google-drive`, `/aegis-connectors:aegis-google-docs`, `/aegis-connectors:aegis-google-sheets`, `/aegis-connectors:aegis-google-slides`, and `/aegis-connectors:aegis-google-calendar`. People can also use ordinary prompts. Access and operations depend on the connected service, individual grants and applicable approvals. Calendar is read-only.
+One authenticated Control Tower Google Workspace connection supplies authorization across the Google packages. Installation does not authenticate users or grant access; existing grants, gateway rules and provider approvals apply. Each package contains no MCP server, endpoint settings, credentials, or hooks.
 
-## Team setup
+## Migration from the combined package
 
-A team administrator can register the private repository [AegisAgentics/aegis-plugins](https://github.com/AegisAgentics/aegis-plugins) as a Claude marketplace and assign `aegis-connectors` independently. Assign `aegis-agentics` only where its knowledge features are wanted. Each member must add and authenticate their own authorized Control Tower connector in Claude settings; installation does not authenticate or grant access. The package contains no MCP server, endpoint settings, credentials, or hooks. Users may then ask ordinary questions about their authorized Google data. Do not include secrets in support requests.
+Stage the three provider packages and compatible FMCap routing together, then disable or uninstall `aegis-connectors@aegis-connectors` before using the new routing so each workflow has one owner. Check the installed list for the old package and duplicate owners. Install only the packages needed:
 
-For local validation with Node 22 or newer:
-
-```bash
-npm test
-npm run verify
-claude plugin validate .
-claude plugin validate ./plugins/aegis-connectors
-claude plugin validate ./plugins/aegis-agentics
-claude plugin marketplace add .
-claude plugin install aegis-connectors@aegis-connectors --scope user
+```sh
+claude plugin install aegis-google-drive@aegis-connectors --scope user
+claude plugin install aegis-gmail@aegis-connectors --scope user
+claude plugin install aegis-google-calendar@aegis-connectors --scope user
+claude plugin install aegis-agentics@aegis-connectors --scope user
+claude plugin uninstall aegis-connectors@aegis-connectors --scope user
 ```
 
-The last two commands are optional installation steps. For the generic package use `claude plugin install aegis-agentics@aegis-connectors --scope user`. Update or uninstall either plugin independently using its stable identifier. Connector access is managed separately.
+Commands change to `/aegis-google-drive:aegis-google-drive`, `/aegis-google-drive:aegis-google-docs`, `/aegis-google-drive:aegis-google-sheets`, `/aegis-google-drive:aegis-google-slides`, `/aegis-gmail:aegis-google-gmail`, and `/aegis-google-calendar:aegis-google-calendar`. Ordinary prompts also work. If a package is absent, its part of a mixed request is unavailable; other authorized parts may still be answered.
 
-## Source and maintenance
+For rollback, disable or uninstall the three new packages, restore the previous marketplace revision and combined plugin 0.2.0, and restore the corresponding previous FMCap version and routing. Confirm only one owner for each workflow. Coordinate package versions before switching; do not change tenant configuration or grants as part of this repository migration.
 
-The generic package and its content tests originate from cleaned Aegis Agentics commit `41f6e8e041988ea28104a73fac4a69a5cb37a05e` in `aegis-connectors-split-plan/original`, version 0.5.0, under its `UNLICENSED` terms (see [LICENSE](LICENSE)); namespace and welcome isolation clarifications are recorded in this repository. The Connectors package starts from commit `5102a9d` and is version 0.2.0. Maintain each package's independent version, attribution, changelog and tests when updating it. CI validates both packages from the root.
+## Validation and provenance
+
+Run `npm test`, `npm run verify`, and `claude plugin validate` on the marketplace and each package. The new provider packages are version 0.1.0, derived from combined package 0.2.0 at commit `455d6c1f20e40a6308f4393e1e9adbbf7908cc8b`. Generic Aegis Agentics remains version 0.5.0; its content originates from cleaned commit `41f6e8e041988ea28104a73fac4a69a5cb37a05e` under the repository's UNLICENSED terms. Maintain package attribution and versions independently.
