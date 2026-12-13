@@ -39,4 +39,4 @@ The package contains no MCP server, endpoint settings, credentials, or hooks. Co
 
 ## Google Workspace migration
 
-Google Workspace skills moved to Aegis Connectors in the `AegisAgentics/aegis-plugins` repository. Install Aegis Connectors to continue using Gmail, Drive, Calendar, Docs, Sheets, and Slides workflows. The commands now use the `aegis-connectors` namespace.
+Google Workspace skills are available in the separately installed `aegis-google-drive`, `aegis-gmail`, and `aegis-google-calendar` packages in the `AegisAgentics/aegis-plugins` marketplace.

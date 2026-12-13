@@ -5,6 +5,6 @@ description: Use for authorized Google Calendar availability and event reads.
 
 # Google Calendar
 
-Load `aegis-connectors:interaction-reference` and `aegis-connectors:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
+Load `aegis-google-calendar:interaction-reference` and `aegis-google-calendar:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
 Calendar is read-only. Use `calendar.list_calendars` to identify an accessible calendar, `calendar.list_events` for a bounded startTime and endTime, `calendar.get_event` for a known eventId, or `calendar.search_events` for a query subject to its provider primary-calendar limits. Use `calendar.suggest_time` with explicit attendeeEmails, startTime, and endTime only for authorized availability. Resolve ambiguous calendars, dates, and time zones; honor returned pagination and do not invent event details. Calendar writes are outside scope.

@@ -1,7 +1,7 @@
 {
-  "name": "aegis-connectors",
-  "version": "0.2.0",
-  "description": "Governed Google Workspace workflows.",
+  "name": "aegis-google-drive",
+  "version": "0.1.0",
+  "description": "Governed Google Drive, Docs, Sheets and Slides workflows.",
   "author": {
     "name": "Aegis Agentics"
   },
