@@ -1,11 +1,13 @@
 ---
 name: aegis-google-sheets
-description: Use for reading or editing authorized Google Sheets values, formulas, and structure and questions about supported capabilities, limitations, or availability.
+description: Use for creating, reading, analyzing or editing authorized Google Sheets values, formulas and structure, including after Drive discovery, and for questions about supported capabilities, limitations, or availability.
 ---
 
 # Google Sheets
 
 Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
+
+For a known native Sheet link or ID, use this specialist directly. If the target is unidentified or ambiguous, use the Drive skill to discover and confirm it first, then continue the content task in the same request and gateway turn. For a new Sheet, follow the Drive skill's native creation and completion sequence; validate the returned file ID and metadata, then read the identified target with `sheets.get_spreadsheet` before any content write. Author only the requested supported content, subject to the specialist's write controls and authorization below, and read it back. If creation succeeds but authoring or verification fails, report the partial or uncertain result without creating another file or replaying an unknown write.
 
 Find the spreadsheet with the Drive skill when needed. Use `sheets.get_spreadsheet` for metadata and explicitly bounded grid data, or `sheets.get_values` for a selected range. Resolve actual tab names, numeric sheet IDs, headers and target ranges. The get_spreadsheet fields parameter is an array of hierarchical Sheets response paths (for example `["sheets.properties.sheetId","sheets.properties.title","sheets.properties.gridProperties"]`); do not guess revision fields. Without ranges, use metadata-only dotted fields under spreadsheetId, spreadsheetUrl, properties, sheets.properties, sheets.tables or namedRanges; do not request grid data or chart fields. For chart or style readback, supply an explicit bounded A1 ranges array on the actual target sheet. For chart review, inspect a bounded area that includes the chart anchor and footprint. An omitted charts field in a narrow projection does not prove a chart is absent; use an appropriate bounded read and/or rendered inspection before reporting absence or adding a replacement. Request grid data only with these bounded ranges and relevant fields supported by the live descriptor, such as `sheets.data.rowData.values.userEnteredValue`, `sheets.data.rowData.values.effectiveValue`, or `sheets.data.rowData.values.userEnteredFormat` when needed. Do not assume every Google REST mask or field is accepted; report a rejected read rather than infer its result.
 

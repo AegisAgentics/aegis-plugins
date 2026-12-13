@@ -10,21 +10,21 @@
     {
       "name": "aegis-google-drive",
       "description": "Governed Google Drive, Docs, Sheets and Slides workflows.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/aegis-google-drive",
       "category": "productivity"
     },
     {
       "name": "aegis-gmail",
       "description": "Governed Gmail workflows.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/aegis-gmail",
       "category": "productivity"
     },
     {
       "name": "aegis-google-calendar",
       "description": "Governed read-only Google Calendar workflows.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/aegis-google-calendar",
       "category": "productivity"
     },

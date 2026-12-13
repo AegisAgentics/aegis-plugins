@@ -33,6 +33,8 @@ jobs:
             tests/content.test.mjs \
             tests/welcome.test.mjs \
             tests/google-workspace.test.mjs \
-            tests/google-contracts.test.mjs
+            tests/google-contracts.test.mjs \
+            tests/drive-workflow.test.mjs \
+            tests/diagnostics.test.mjs
       - name: Validate plugin source
         run: node verify.mjs

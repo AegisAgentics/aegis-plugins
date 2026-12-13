@@ -15,7 +15,7 @@ test('repository and each isolated package have complete distinct ownership', t 
  for (const [name, skills] of Object.entries(packages)) {
   const root=resolve(repo,'plugins',name);
   const manifest=JSON.parse(readFileSync(resolve(root,'.claude-plugin/plugin.json')));
-  assert.equal(manifest.name,name); assert.equal(manifest.version,'0.1.0');
+  assert.equal(manifest.name,name); assert.equal(manifest.version,'0.1.1');
   assert.deepEqual(walkFiles(root).filter(p=>p.endsWith('/SKILL.md')).map(p=>p.split('/')[1]).sort(), [...skills,'interaction-reference','google-workspace-reference'].sort());
   const isolated=mkdtempSync(resolve(tmpdir(),'aegis-isolated-')); t.after(()=>rmSync(isolated,{recursive:true,force:true})); cpSync(root,isolated,{recursive:true});
   for (const file of walkFiles(isolated).filter(p=>p.endsWith('/SKILL.md'))) {

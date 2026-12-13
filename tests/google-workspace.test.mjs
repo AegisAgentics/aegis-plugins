@@ -56,7 +56,7 @@ test('each provider owns its skills and has matching attribution and hidden refe
   const local = name => readFileSync(resolve(import.meta.dirname, '../plugins', pkg, 'skills', name, 'SKILL.md'), 'utf8');
   const interaction = local('interaction-reference');
   assert.ok(interaction.includes(`"pluginId": "${pkg}"`));
-  assert.ok(interaction.includes('"pluginVersion": "0.1.0"'));
+  assert.ok(interaction.includes('"pluginVersion": "0.1.1"'));
   assert.match(interaction, /FMCap or another installed provider package has already started a valid turn/);
   assert.match(interaction, /same-request handoff to FMCap or another installed provider package/);
   for (const product of products) {
