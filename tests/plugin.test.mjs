@@ -5,18 +5,18 @@ import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { validateRepository, parseFrontmatter, walkFiles, assertPathWithin } from '../verify.mjs';
 const repo = resolve(import.meta.dirname, '..');
-const packages = { 'aegis-google-drive': ['aegis-google-drive','aegis-google-docs','aegis-google-sheets','aegis-google-slides'], 'aegis-gmail': ['aegis-google-gmail'], 'aegis-google-calendar': ['aegis-google-calendar'] };
+const packages = { 'aegis-google-drive': ['aegis-google-drive','aegis-google-docs','aegis-google-sheets','aegis-google-slides'], 'aegis-gmail': ['aegis-google-gmail'], 'aegis-google-calendar': ['aegis-google-calendar'], 'aegis-granola': ['aegis-granola'] };
 const fixture = t => { const root = mkdtempSync(resolve(tmpdir(), 'aegis-packages-')); t.after(() => rmSync(root, {recursive:true,force:true})); for (const name of ['plugins','.claude-plugin','package.json']) cpSync(resolve(repo,name), resolve(root,name), {recursive:true}); return root; };
 const write = (root,path,text) => { const p=resolve(root,path); mkdirSync(dirname(p),{recursive:true}); writeFileSync(p,text); };
 test('repository and each isolated package have complete distinct ownership', t => {
  assert.deepEqual(validateRepository(repo), []);
  const m=JSON.parse(readFileSync(resolve(repo,'.claude-plugin/marketplace.json')));
- assert.equal(m.name,'aegis-connectors'); assert.equal(m.plugins.length,4);
+ assert.equal(m.name,'aegis-connectors'); assert.equal(m.plugins.length,5);
  for (const [name, skills] of Object.entries(packages)) {
   const root=resolve(repo,'plugins',name);
   const manifest=JSON.parse(readFileSync(resolve(root,'.claude-plugin/plugin.json')));
-  assert.equal(manifest.name,name); assert.equal(manifest.version,'0.1.1');
-  assert.deepEqual(walkFiles(root).filter(p=>p.endsWith('/SKILL.md')).map(p=>p.split('/')[1]).sort(), [...skills,'interaction-reference','google-workspace-reference'].sort());
+  assert.equal(manifest.name,name); assert.equal(manifest.version,name === 'aegis-granola' ? '0.1.0' : '0.1.1');
+  assert.deepEqual(walkFiles(root).filter(p=>p.endsWith('/SKILL.md')).map(p=>p.split('/')[1]).sort(), [...skills,'interaction-reference',name === 'aegis-granola' ? 'granola-reference' : 'google-workspace-reference'].sort());
   const isolated=mkdtempSync(resolve(tmpdir(),'aegis-isolated-')); t.after(()=>rmSync(isolated,{recursive:true,force:true})); cpSync(root,isolated,{recursive:true});
   for (const file of walkFiles(isolated).filter(p=>p.endsWith('/SKILL.md'))) {
    const parsed=parseFrontmatter(readFileSync(resolve(isolated,file),'utf8'));
