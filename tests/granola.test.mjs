@@ -18,7 +18,8 @@ test('Granola package owns exactly seven read actions and no auth material', () 
   assert.match(guide, /execute_tool/);
   assert.match(guide, /denial/);
   assert.match(guide, /cursor/);
-  assert.match(guide, /Notes by ID/);
+  assert.match(guide, /restricted to note IDs.*`listNotes` and `searchNotes` are denied/);
+  assert.match(guide, /authorized note ID can still be read with `getNote`/);
   const manifest = JSON.parse(readFileSync(resolve(root, '.claude-plugin/plugin.json')));
   assert.equal(manifest.name, 'aegis-granola');
   assert.equal(manifest.version, '0.1.0');
