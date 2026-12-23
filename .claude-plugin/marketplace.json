@@ -34,6 +34,13 @@
       "version": "0.5.0",
       "source": "./plugins/aegis-agentics",
       "category": "productivity"
+    },
+    {
+      "name": "aegis-granola",
+      "description": "Governed Granola meeting discovery, notes and transcripts.",
+      "version": "0.1.0",
+      "source": "./plugins/aegis-granola",
+      "category": "productivity"
     }
   ]
 }

@@ -12,6 +12,7 @@ const PACKAGES = {
   'aegis-google-drive': ['aegis-google-drive', 'aegis-google-docs', 'aegis-google-sheets', 'aegis-google-slides'],
   'aegis-gmail': ['aegis-google-gmail'],
   'aegis-google-calendar': ['aegis-google-calendar'],
+  'aegis-granola': ['aegis-granola'],
 };
 const ENDPOINT_FIELDS = /(?:^|[\n{,])\s*(?:["'](?:mcpServers|serverUrl|command|args)["']|(?:mcpServers|serverUrl|command|args))\s*:/im;
 const EXTERNAL_RESEARCH_ACTION = /\b(?:use|call|run|perform|conduct|search|browse|look up)\b[^\n]{0,60}\b(?:public[- ]?web|web|internet|online|WebSearch|browser_search|search_web)\b/i;
@@ -119,7 +120,7 @@ export function validateRepository(root = REPOSITORY_ROOT) {
   catch (error) { return [error.message]; }
   const expectedPackages = [...Object.keys(PACKAGES), 'aegis-agentics'];
   add(errors, marketplace.name === 'aegis-connectors', 'marketplace identifier changed');
-  add(errors, JSON.stringify((marketplace.plugins ?? []).map(p => p.name).sort()) === JSON.stringify([...expectedPackages].sort()), 'marketplace: expected exactly four unique packages');
+  add(errors, JSON.stringify((marketplace.plugins ?? []).map(p => p.name).sort()) === JSON.stringify([...expectedPackages].sort()), 'marketplace: expected exactly five unique packages');
   add(errors, !files.some(f => f.startsWith('plugins/aegis-connectors/')), 'old combined package must be removed');
   for (const name of expectedPackages) {
     const prefix = `plugins/${name}/skills/`;
@@ -127,10 +128,10 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     try { plugin = readJson(resolve(absoluteRoot, `plugins/${name}/.claude-plugin/plugin.json`)); }
     catch (error) { errors.push(error.message); continue; }
     const entry = marketplace.plugins?.find(p => p.name === name);
-    const version = name === 'aegis-agentics' ? '0.5.0' : '0.1.1';
+    const version = name === 'aegis-agentics' ? '0.5.0' : name === 'aegis-granola' ? '0.1.0' : '0.1.1';
     add(errors, plugin.name === name && plugin.version === version && plugin.skills === './skills/' && !('displayName' in plugin), `${name}: invalid manifest`);
     add(errors, entry?.source === `./plugins/${name}` && entry?.version === plugin.version, `${name}: marketplace entry mismatch`);
-    const expected = name === 'aegis-agentics' ? ['aegis-knowledge-search', 'aegis-status', 'interaction-reference'] : [...PACKAGES[name], 'interaction-reference', 'google-workspace-reference'];
+    const expected = name === 'aegis-agentics' ? ['aegis-knowledge-search', 'aegis-status', 'interaction-reference'] : name === 'aegis-granola' ? ['aegis-granola', 'interaction-reference', 'granola-reference'] : [...PACKAGES[name], 'interaction-reference', 'google-workspace-reference'];
     const actual = files.filter(f => f.startsWith(prefix) && f.endsWith('/SKILL.md')).map(f => f.slice(prefix.length, -'/SKILL.md'.length));
     add(errors, JSON.stringify(actual.sort()) === JSON.stringify(expected.sort()), `${name}: skill inventory mismatch`);
     for (const skill of actual) {
