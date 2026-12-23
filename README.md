@@ -23,4 +23,4 @@ For rollback, disable or uninstall the three new packages, restore the previous 
 
 ## Validation and provenance
 
-Run `npm test`, `npm run verify`, and `claude plugin validate` on the marketplace and each package. The Google provider packages are version 0.1.1, derived from combined package 0.2.0 at commit `455d6c1f20e40a6308f4393e1e9adbbf7908cc8b`. Granola starts at version 0.1.0. Generic Aegis Agentics remains version 0.5.0; its content originates from cleaned commit `41f6e8e041988ea28104a73fac4a69a5cb37a05e` under the repository's UNLICENSED terms. Maintain package attribution and versions independently.
+Run `npm test`, `npm run verify`, and `claude plugin validate` on the marketplace and each package. The Google provider packages are version 0.1.1, derived from combined package 0.2.0 at commit `455d6c1f20e40a6308f4393e1e9adbbf7908cc8b`. Granola is version 0.1.1. Generic Aegis Agentics remains version 0.5.0; its content originates from cleaned commit `41f6e8e041988ea28104a73fac4a69a5cb37a05e` under the repository's UNLICENSED terms. Maintain package attribution and versions independently.

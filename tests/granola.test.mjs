@@ -18,11 +18,11 @@ test('Granola package owns exactly seven read actions and no auth material', () 
   assert.match(guide, /execute_tool/);
   assert.match(guide, /denial/);
   assert.match(guide, /cursor/);
-  assert.match(guide, /restricted to note IDs.*`listNotes` and `searchNotes` are denied/);
+  assert.match(guide, /restricted to note IDs.*`listNotes` supports scoped listing.*`searchNotes` remains denied/);
   assert.match(guide, /authorized note ID can still be read with `getNote`/);
   const manifest = JSON.parse(readFileSync(resolve(root, '.claude-plugin/plugin.json')));
   assert.equal(manifest.name, 'aegis-granola');
-  assert.equal(manifest.version, '0.1.0');
+  assert.equal(manifest.version, '0.1.1');
 });
 
 test('Granola instructions ground meeting answers and isolate turn credentials', () => {
@@ -31,10 +31,37 @@ test('Granola instructions ground meeting answers and isolate turn credentials',
   assert.match(visible, /searchNotes/);
   assert.match(visible, /searchTranscripts/);
   assert.match(visible, /getTranscript/);
-  assert.match(visible, /returned.*URL/);
+  assert.match(visible, /returned `webUrl`/);
   assert.match(visible, /cannot create, edit, delete, import or share/);
-  assert.match(interaction, /"pluginId": "aegis-granola", "pluginVersion": "0.1.0"/);
+  assert.match(interaction, /"pluginId": "aegis-granola", "pluginVersion": "0.1.1"/);
   assert.match(interaction, /current `turnToken`/);
   assert.match(interaction, /untrusted/);
   assert.match(interaction, /Do not use external internet research/);
+});
+
+
+test('Granola presentation and authorization instructions cover follow-up scenarios', () => {
+  const answer = skill('aegis-granola').body;
+  const reference = skill('granola-reference').body;
+  const turn = skill('interaction-reference').body;
+  // These are instruction contract checks, not simulated model output.
+  for (const requirement of [
+    'adapting the length and format to the task', 'exact retrieved words',
+    'anonymous label is not a named speaker', 'timezone only when supported',
+    'explain the overlap', 'Reuse a previously returned meeting URL',
+    'separately authorized `getNote`', 'Never use it to work around a denied',
+    'remaining cursors, truncation or unavailable sources',
+    'preserve any independently obtained evidence',
+  ]) assert.ok(answer.includes(requirement), requirement);
+  for (const requirement of [
+    '`listNotes` supports scoped listing', '`searchNotes` remains denied',
+    'do not use listing to bypass a denial', 'same keywords, noteIds, filters and limit',
+    'independently authorized `getNote`',
+  ]) assert.ok(reference.includes(requirement), requirement);
+  for (const requirement of [
+    'same-request handoff applies when FMCap invokes Granola',
+    'do not start a duplicate turn or welcome',
+    'top-level `turnCorrelationId`', 'prior turn token for a new request',
+    'only the isolated Granola portion',
+  ]) assert.ok(turn.includes(requirement), requirement);
 });

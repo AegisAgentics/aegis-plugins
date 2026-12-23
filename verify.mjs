@@ -128,7 +128,7 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     try { plugin = readJson(resolve(absoluteRoot, `plugins/${name}/.claude-plugin/plugin.json`)); }
     catch (error) { errors.push(error.message); continue; }
     const entry = marketplace.plugins?.find(p => p.name === name);
-    const version = name === 'aegis-agentics' ? '0.5.0' : name === 'aegis-granola' ? '0.1.0' : '0.1.1';
+    const version = name === 'aegis-agentics' ? '0.5.0' : '0.1.1';
     add(errors, plugin.name === name && plugin.version === version && plugin.skills === './skills/' && !('displayName' in plugin), `${name}: invalid manifest`);
     add(errors, entry?.source === `./plugins/${name}` && entry?.version === plugin.version, `${name}: marketplace entry mismatch`);
     const expected = name === 'aegis-agentics' ? ['aegis-knowledge-search', 'aegis-status', 'interaction-reference'] : name === 'aegis-granola' ? ['aegis-granola', 'interaction-reference', 'granola-reference'] : [...PACKAGES[name], 'interaction-reference', 'google-workspace-reference'];
