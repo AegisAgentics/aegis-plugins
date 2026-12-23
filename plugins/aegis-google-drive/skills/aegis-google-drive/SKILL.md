@@ -9,6 +9,8 @@ Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-w
 
 Find a specific file using `drive.search_files` or `drive.list_recent_files`, and inspect `drive.get_file_metadata`. Explore authorized shared drives with `drive.list_shared_drives` and `drive.get_shared_drive_metadata`; inspect history with `drive.list_file_revisions`. Read supported content using `drive.read_file_content`. For `drive.download_file_content`, deliver only an authorized backend artifact returned by the service; if delivery is unavailable, say so.
 
+For `drive.search_files.query`, use the Google Drive search syntax. Escape an apostrophe inside a quoted search value with a backslash: `title contains 'Team\'s report'`. Do not use SQL-style doubled apostrophes (`title contains 'Team''s report'`). Preserve an already escaped value, and do not broaden the requested search to work around a syntax error.
+
 ## Discovery and content routing
 
 For lookup-only or file-level requests, use Drive and return the identified file or metadata supported by the result. For a known native Doc, Sheet or Slides link or ID, route content reading, analysis or editing directly to `aegis-google-docs`, `aegis-google-sheets` or `aegis-google-slides` respectively. A generic Drive link or an unidentified target requires Drive discovery and metadata to establish its identity and native type first. Search by the user's identifying details, inspect candidates, and ask for clarification if multiple plausible files remain; do not guess or modify one. If no accessible match is found, report that rather than inventing a target. Non-native or unsupported content stays within the permitted Drive reads; do not imply conversion or import exists.
