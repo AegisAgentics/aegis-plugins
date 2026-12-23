@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aegis-google-calendar",
+  "version": "0.1.1",
+  "description": "Governed read-only Google Calendar workflows.",
+  "author": {
+    "name": "Aegis Agentics"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "google-workspace",
+    "productivity",
+    "governed-data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Aegis Google Calendar",
+        "shortDescription": "Read-only governed Calendar lookups",
+        "longDescription": "Governed read-only Google Calendar workflows. Uses your existing Aegis Control Tower connection; grants no access of its own.",
+        "developerName": "Aegis Agentics",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "What meetings do I have tomorrow?",
+          "Find my next meeting with a contact."
+        ]
+      }
+    }
+  }
+}

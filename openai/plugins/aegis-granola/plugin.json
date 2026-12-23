@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aegis-granola",
+  "version": "0.1.1",
+  "description": "Governed Granola meeting discovery, notes and transcripts.",
+  "author": {
+    "name": "Aegis Agentics"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "granola",
+    "meetings",
+    "governed-data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Aegis Granola",
+        "shortDescription": "Governed Granola meeting notes and transcripts",
+        "longDescription": "Governed Granola meeting discovery, notes and transcripts. Uses your existing Aegis Control Tower connection; grants no access of its own.",
+        "developerName": "Aegis Agentics",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "What did we decide in our last renewal meeting?",
+          "Who said we should change the timeline?"
+        ]
+      }
+    }
+  }
+}
