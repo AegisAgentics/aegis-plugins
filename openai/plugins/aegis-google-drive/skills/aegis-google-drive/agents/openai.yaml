@@ -1,0 +1,10 @@
+interface:
+  display_name: "Google Drive"
+  short_description: "Find and read authorized Drive files"
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "controltower"
+      description: "Existing authenticated controltower MCP connection"

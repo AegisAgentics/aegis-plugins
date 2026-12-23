@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aegis-google-drive",
+  "version": "0.1.1",
+  "description": "Governed Google Drive, Docs, Sheets and Slides workflows.",
+  "author": {
+    "name": "Aegis Agentics"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "google-workspace",
+    "productivity",
+    "governed-data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Aegis Google Drive",
+        "shortDescription": "Governed Drive, Docs, Sheets and Slides work",
+        "longDescription": "Governed Google Drive, Docs, Sheets and Slides workflows. Uses your existing Aegis Control Tower connection; grants no access of its own.",
+        "developerName": "Aegis Agentics",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Find a file in my Google Drive.",
+          "Summarize a Google Doc.",
+          "Read a range from a Google Sheet."
+        ]
+      }
+    }
+  }
+}

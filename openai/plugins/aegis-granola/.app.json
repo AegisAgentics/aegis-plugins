@@ -1,0 +1,8 @@
+{
+  "apps": {
+    "controltower": {
+      "id": "asdk_app_6b27f463692c8191b8b23e648248d061",
+      "required": true
+    }
+  }
+}

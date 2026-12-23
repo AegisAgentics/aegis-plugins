@@ -1,0 +1,10 @@
+interface:
+  display_name: "Google Docs"
+  short_description: "Read and edit authorized Google Docs"
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "controltower"
+      description: "Existing authenticated controltower MCP connection"

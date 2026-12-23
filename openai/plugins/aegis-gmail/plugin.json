@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aegis-gmail",
+  "version": "0.1.1",
+  "description": "Governed Gmail workflows.",
+  "author": {
+    "name": "Aegis Agentics"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "google-workspace",
+    "productivity",
+    "governed-data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Aegis Gmail",
+        "shortDescription": "Governed Gmail search, drafts and mail actions",
+        "longDescription": "Governed Gmail workflows. Uses your existing Aegis Control Tower connection; grants no access of its own.",
+        "developerName": "Aegis Agentics",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Find the latest email from a sender.",
+          "Draft a reply to a selected email."
+        ]
+      }
+    }
+  }
+}

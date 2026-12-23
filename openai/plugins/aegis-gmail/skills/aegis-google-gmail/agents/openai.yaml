@@ -1,0 +1,10 @@
+interface:
+  display_name: "Gmail"
+  short_description: "Search, read, draft and organize Gmail"
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "controltower"
+      description: "Existing authenticated controltower MCP connection"
