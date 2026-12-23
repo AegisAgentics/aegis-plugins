@@ -21,5 +21,9 @@ test('plugin PR checks stay bounded, pinned, and credential-free', () => {
     assert.ok(workflow.includes(`tests/${name}.test.mjs`), `${name} contract must run`);
   }
   assert.match(workflow, /run: node verify\.mjs/);
+  // Every job runs on the private runner pool, and fork PRs never reach it.
+  assert.deepEqual([...workflow.matchAll(/^\s+runs-on:\s*(.+)$/gm)].map((match) => match[1].trim()), ['ct-ci-arm64']);
+  assert.doesNotMatch(workflow, /ubuntu-|macos-|windows-/);
+  assert.match(workflow, /^    if: \$\{\{ github\.event\.pull_request\.head\.repo\.full_name == github\.repository \}\}$/m);
   assert.doesNotMatch(workflow, /pull_request_target|secrets\.|id-token|write-all|contents: write|npm (?:ci|install)|\bnpx\b|\bclaude\b|\bcurl\b|\bwget\b|upload-artifact/i);
 });
