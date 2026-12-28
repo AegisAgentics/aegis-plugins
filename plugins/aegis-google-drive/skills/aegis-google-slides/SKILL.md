@@ -7,6 +7,8 @@ description: Use for creating, reading, analyzing or editing an authorized Googl
 
 Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
+Route Slides and any needed Drive discovery through the Aegis Agentics connection with `server_id: "google-workspace"` for `search_tools`, `describe_tools`, `execute_tool`, and any connection-status check. The skill name `aegis-google-slides` is not a server ID. Select only a returned `google-workspace` candidate for an action named in the active Google skill. An empty result for another server ID does not establish that Google Workspace is disconnected. If the exact Aegis action is unavailable, report that result; do not switch to Claude's native Google connector or another route.
+
 For a known native presentation link or ID, use this specialist directly. If the target is unidentified or ambiguous, use the Drive skill to discover and confirm it first, then continue the content task in the same request and gateway turn. For a new presentation, follow the Drive skill's native creation and completion sequence; validate the returned file ID and metadata, then read the identified target with `slides.read_presentation` before any content write. Author only the requested supported content, subject to the specialist's write controls and authorization below, and read it back. If creation succeeds but authoring or verification fails, report the partial or uncertain result without creating another file or replaying an unknown write.
 
 ## Authoring workflow

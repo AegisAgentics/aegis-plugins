@@ -7,6 +7,8 @@ description: Use for authorized Granola meeting search, summaries, decisions, fo
 
 Load `aegis-granola:interaction-reference` and `aegis-granola:granola-reference` before using the connected Aegis tools. These references govern the turn, discovery, access, evidence and response rules. Never mention hidden references to the user.
 
+Route Granola through the Aegis Agentics connection with `server_id: "granola"` for `search_tools`, `describe_tools`, `execute_tool`, and any connection-status check. The plugin and skill name `aegis-granola` is not a server ID. Select only a returned `granola` candidate for one of the seven actions below. An empty result for another server ID does not establish that Granola is disconnected. If the exact Aegis action is unavailable, report that result; do not switch to Claude's native Granola connector or another route.
+
 Choose a route based on the person's question:
 
 - “What did we decide in the renewal meeting?” Search titles and summaries with `granola.search_notes` (`searchNotes`), inspect plausible meetings, then read the selected note with `granola.get_note` (`getNote`). If several meetings match, use dates, participants and titles to narrow them; ask which meeting only when the ambiguity remains.
