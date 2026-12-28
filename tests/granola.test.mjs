@@ -22,7 +22,7 @@ test('Granola package owns exactly seven read actions and no auth material', () 
   assert.match(guide, /authorized note ID can still be read with `getNote`/);
   const manifest = JSON.parse(readFileSync(resolve(root, '.claude-plugin/plugin.json')));
   assert.equal(manifest.name, 'aegis-granola');
-  assert.equal(manifest.version, '0.1.1');
+  assert.equal(manifest.version, '0.1.2');
 });
 
 test('Granola instructions ground meeting answers and isolate turn credentials', () => {
@@ -33,7 +33,7 @@ test('Granola instructions ground meeting answers and isolate turn credentials',
   assert.match(visible, /getTranscript/);
   assert.match(visible, /returned `webUrl`/);
   assert.match(visible, /cannot create, edit, delete, import or share/);
-  assert.match(interaction, /"pluginId": "aegis-granola", "pluginVersion": "0.1.1"/);
+  assert.match(interaction, /"pluginId": "aegis-granola", "pluginVersion": "0.1.2"/);
   assert.match(interaction, /current `turnToken`/);
   assert.match(interaction, /untrusted/);
   assert.match(interaction, /Do not use external internet research/);

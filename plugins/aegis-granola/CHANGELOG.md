@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Put the canonical Granola server ID and Aegis-only routing rule in the main meeting skill.
+
 ## 0.1.1
 
 - Improve concise, evidence-grounded answers, bounded transcript excerpts and meeting link reuse.
