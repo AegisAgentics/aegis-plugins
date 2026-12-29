@@ -15,7 +15,7 @@ For each Google request, honor explicit source exclusions before calling the gat
 1. If FMCap or another installed provider package has already started a valid turn for this same mixed request, use its returned `sessionId` and current `turnToken` for the Google subtask; do not call `begin_turn` again. Preserve its returned `turnCorrelationId` unchanged when present for the handoff. Otherwise recover the most recent valid `sessionId` from an earlier `begin_turn` across connected gateway plugins in this conversation, if available. Never substitute a prior turn token or invent a session. Start a new turn for the Google request, omitting `userIntent` entirely, with this attribution and the recovered `sessionId` if available:
 
    ```json
-   { "clientName": "fmcap_openai_plugin", "pluginId": "aegis-google-drive", "pluginVersion": "0.1.1" }
+   { "clientName": "fmcap_openai_plugin", "pluginId": "aegis-google-drive", "pluginVersion": "0.1.2" }
    ```
 
 2. Parse the JSON object from `begin_turn.result.content[].text`. Read `sessionId`, `turnToken`, and `turnCorrelationId` from that parsed `begin_turn` object. The session and token must be non-empty opaque strings. Preserve the returned `turnCorrelationId` as an opaque value when present; never derive or invent one. On explicit error or failed call, stop without retry. If a successful response is malformed or lacks either value, retry exactly once with the same attribution and no `userIntent`; use the first usable session ID or the recovered session ID. If still invalid, stop with the skill's availability response. Never use polling, delayed waiting, tool rediscovery, or invented values.

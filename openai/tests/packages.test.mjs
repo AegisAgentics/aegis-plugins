@@ -55,6 +55,8 @@ for (const [pkg, skills] of Object.entries(PACKAGES)) {
       assert.match(skill, /\(\.\.\/\.\.\/references\/interaction-reference\.md\)/);
       assert.ok(skill.includes(`(../../references/${SECOND_REF(pkg)}.md)`), `${s}: second reference link`);
       assert.match(skill, /existing `controltower` MCP connection/);
+      const server = pkg === 'aegis-granola' ? 'granola' : 'google-workspace';
+      assert.ok(skill.includes(`server_id: "${server}"`), `${s}: must route through ${server}`);
       const yaml = readFileSync(resolve(dir, 'skills', s, 'agents/openai.yaml'), 'utf8');
       assert.match(yaml, /value: "controltower"/);
     }

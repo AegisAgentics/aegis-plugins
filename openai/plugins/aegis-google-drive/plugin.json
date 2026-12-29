@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aegis-google-drive",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Governed Google Drive, Docs, Sheets and Slides workflows.",
   "author": {
     "name": "Aegis Agentics"

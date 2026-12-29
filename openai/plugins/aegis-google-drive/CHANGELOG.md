@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Put the canonical Google Workspace server ID and Aegis-only routing rule in the Drive, Docs, Sheets, and Slides skills.
+
 ## 0.1.1
 
 - Clarify source-grounded diagnostics while protecting private execution state. Complete discovery-to-specialist and create-author-verify workflows with partial-outcome handling.

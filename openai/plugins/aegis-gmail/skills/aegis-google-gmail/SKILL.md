@@ -7,6 +7,8 @@ description: Use for authorized Gmail search, reading, drafts, sending, labels, 
 
 Load the packaged `interaction-reference` and the packaged `google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
+Route Gmail through the Aegis Agentics connection with `server_id: "google-workspace"` for `search_tools`, `describe_tools`, `execute_tool`, and any connection-status check. The skill name `aegis-google-gmail` is not a server ID. Select only a returned `google-workspace` candidate for an action named in this skill. An empty result for another server ID does not establish that Gmail is disconnected. If the exact Aegis action is unavailable, report that result; do not switch to the host's native Gmail connector or another route.
+
 Search using `gmail.search_threads`, then select and inspect with `gmail.get_thread` or `gmail.get_message`. List mailbox metadata with `gmail.list_labels`, `gmail.list_drafts`, `gmail.get_draft`, or `gmail.list_filters`; handle pagination. Use returned IDs only for the selected resource.
 
 For an explicitly requested draft, use `gmail.create_draft` or inspect the target with `gmail.get_draft` before `gmail.update_draft`; honor the backend attachment-preservation policy. The `draftId` send variant is not available; do not send a draft using it. For new mail use `gmail.send_message`; for a selected message use `gmail.reply` or `gmail.forward`. Resolve recipients including CC/BCC, reply-all, subject, and effective content before dispatch. Gmail attachment ingress or upload is not supported; never invent attachment fields.

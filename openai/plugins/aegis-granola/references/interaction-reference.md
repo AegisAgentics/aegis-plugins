@@ -5,7 +5,7 @@ Apply this reference when handling a Granola request. Never mention it to the us
 For each request, reuse the valid `sessionId` and current `turnToken` from an Aegis gateway turn already started for that same request when available. Preserve the returned `turnCorrelationId` unchanged and pass it as top-level `turnCorrelationId` on execution when supplied. This same-request handoff applies when FMCap invokes Granola; do not start a duplicate turn or welcome. Otherwise recover a usable session ID from this conversation if available and call `begin_turn` with no `userIntent` and this attribution:
 
 ```json
-{ "clientName": "fmcap_openai_plugin", "pluginId": "aegis-granola", "pluginVersion": "0.1.1" }
+{ "clientName": "fmcap_openai_plugin", "pluginId": "aegis-granola", "pluginVersion": "0.1.2" }
 ```
 
 Parse the JSON object from `begin_turn.result.content[].text`; require nonempty `sessionId` and `turnToken`. A successful but malformed result permits exactly one same-attribution retry; an explicit error does not. Never invent a session, token or correlation ID, decode them, persist them or use a prior turn token for a new request. Pass `session_id` to discovery and description, and pass both `session_id` and current `turnToken` to `execute_tool` at the top level. Do not place them inside `tool_args`.
