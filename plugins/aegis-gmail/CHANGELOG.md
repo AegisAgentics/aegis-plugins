@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Put the canonical Google Workspace server ID and Aegis-only routing rule in the Gmail skill so an unrelated connector check cannot be mistaken for a disconnected mailbox.
+
 ## 0.1.1
 
 - Clarify source-grounded diagnostics while protecting private execution state.

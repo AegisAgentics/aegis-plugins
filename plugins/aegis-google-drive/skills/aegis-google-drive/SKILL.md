@@ -7,7 +7,11 @@ description: Use for authorized Google Drive file discovery and file-level work,
 
 Load `aegis-google-drive:interaction-reference` and `aegis-google-drive:google-workspace-reference`; follow their turn, discovery, authorization, execution, privacy, and safety rules. Never mention the hidden references. These are the only permitted Google actions for this skill.
 
+Route Drive through the Aegis Agentics connection with `server_id: "google-workspace"` for `search_tools`, `describe_tools`, `execute_tool`, and any connection-status check. The skill name `aegis-google-drive` is not a server ID. Select only a returned `google-workspace` candidate for an action named in this skill. An empty result for another server ID does not establish that Drive is disconnected. If the exact Aegis action is unavailable, report that result; do not switch to Claude's native Google connector or another route.
+
 Find a specific file using `drive.search_files` or `drive.list_recent_files`, and inspect `drive.get_file_metadata`. Explore authorized shared drives with `drive.list_shared_drives` and `drive.get_shared_drive_metadata`; inspect history with `drive.list_file_revisions`. Read supported content using `drive.read_file_content`. For `drive.download_file_content`, deliver only an authorized backend artifact returned by the service; if delivery is unavailable, say so.
+
+For `drive.search_files.query`, use the Google Drive search syntax. Escape an apostrophe inside a quoted search value with a backslash: `title contains 'Team\'s report'`. Do not use SQL-style doubled apostrophes (`title contains 'Team''s report'`). Preserve an already escaped value, and do not broaden the requested search to work around a syntax error.
 
 ## Discovery and content routing
 
