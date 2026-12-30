@@ -36,6 +36,7 @@ jobs:
             tests/google-contracts.test.mjs \
             tests/drive-workflow.test.mjs \
             tests/diagnostics.test.mjs \
-            tests/granola.test.mjs
+            tests/granola.test.mjs \
+            openai/tests/packages.test.mjs
       - name: Validate plugin source
         run: node verify.mjs

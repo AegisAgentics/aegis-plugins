@@ -1,0 +1,56 @@
+{
+  "name": "aegis-connectors",
+  "interface": {
+    "displayName": "Aegis connectors"
+  },
+  "plugins": [
+    {
+      "name": "aegis-google-drive",
+      "source": {
+        "source": "local",
+        "path": "./openai/plugins/aegis-google-drive"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "aegis-gmail",
+      "source": {
+        "source": "local",
+        "path": "./openai/plugins/aegis-gmail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "aegis-google-calendar",
+      "source": {
+        "source": "local",
+        "path": "./openai/plugins/aegis-google-calendar"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "aegis-granola",
+      "source": {
+        "source": "local",
+        "path": "./openai/plugins/aegis-granola"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+interface:
+  display_name: "Google Calendar"
+  short_description: "Read authorized Google Calendar events"
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "controltower"
+      description: "Existing authenticated controltower MCP connection"
