@@ -20,6 +20,7 @@ test('plugin PR checks stay bounded, pinned, and credential-free', () => {
   for (const name of ['plugin', 'content', 'welcome', 'google-workspace', 'google-contracts', 'granola', 'workflow']) {
     assert.ok(workflow.includes(`tests/${name}.test.mjs`), `${name} contract must run`);
   }
+  assert.ok(workflow.includes('openai/tests/packages.test.mjs'), 'OpenAI package contract must run');
   assert.match(workflow, /run: node verify\.mjs/);
   assert.doesNotMatch(workflow, /pull_request_target|secrets\.|id-token|write-all|contents: write|npm (?:ci|install)|\bnpx\b|\bclaude\b|\bcurl\b|\bwget\b|upload-artifact/i);
 });

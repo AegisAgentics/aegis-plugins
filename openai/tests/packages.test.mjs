@@ -13,7 +13,7 @@ const PACKAGES = {
   'aegis-granola': ['aegis-granola'],
 };
 const SECOND_REF = (pkg) => (pkg === 'aegis-granola' ? 'granola-reference' : 'google-workspace-reference');
-const firstApp = JSON.parse(readFileSync(resolve(pluginsRoot, 'aegis-gmail/.app.json'), 'utf8'));
+const APP = { apps: { controltower: { id: 'asdk_app_6b33fc0200b48191a1659e4d1c6924fe', required: true } } };
 const marketplace = JSON.parse(readFileSync(resolve(root, '.agents/plugins/marketplace.json'), 'utf8'));
 
 for (const [pkg, skills] of Object.entries(PACKAGES)) {
@@ -26,7 +26,7 @@ for (const [pkg, skills] of Object.entries(PACKAGES)) {
     assert.equal(manifest.extensions['com.openai'].apps, './.app.json');
     assert.ok(manifest.extensions['com.openai'].interface.displayName);
     const app = JSON.parse(readFileSync(resolve(dir, '.app.json'), 'utf8'));
-    assert.deepEqual(app, firstApp, 'every package must bind the same Aegis connector app');
+    assert.deepEqual(app, APP, 'every package must bind the published SI Controltower app');
     assert.ok(!existsSync(resolve(dir, '.mcp.json')), 'skills-only package must not add an MCP server');
     assert.ok(!existsSync(resolve(dir, 'hooks')), 'skills-only package must not add hooks');
   });
